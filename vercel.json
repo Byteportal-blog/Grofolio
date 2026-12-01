@@ -14,6 +14,21 @@
       "permanent": false
     },
     {
+      "source": "/india-delimitation-2026-business-opportunities",
+      "destination": "/blogs/india-delimitation-2026-business-opportunities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/india-delimitation-2026-business-opportunities/",
+      "destination": "/blogs/india-delimitation-2026-business-opportunities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/india-delimitation-2026-business-opportunities/:path+",
+      "destination": "/blogs/india-delimitation-2026-business-opportunities/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/b2b-digital-marketing-strategy",
       "destination": "/blogs/b2b-digital-marketing-strategy/",
       "statusCode": 301
