@@ -14,26 +14,6 @@
       "permanent": false
     },
     {
-      "source": "/blogs/participation-marketing-strategy/:path*",
-      "destination": "/404/",
-      "permanent": false
-    },
-    {
-      "source": "/blogs/participation-marketing-strategy",
-      "destination": "/404/",
-      "permanent": false
-    },
-    {
-      "source": "/blogs/unexpected-publicity-marketing-strategy/:path*",
-      "destination": "/404/",
-      "permanent": false
-    },
-    {
-      "source": "/blogs/unexpected-publicity-marketing-strategy",
-      "destination": "/404/",
-      "permanent": false
-    },
-    {
       "source": "/b2b-digital-marketing-strategy",
       "destination": "/blogs/b2b-digital-marketing-strategy/",
       "statusCode": 301
@@ -257,15 +237,6 @@
     },
     {
       "source": "/prompt/:path*",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/blogs/(participation|unexpected-publicity)-marketing-strategy/:path*",
       "headers": [
         {
           "key": "X-Robots-Tag",
