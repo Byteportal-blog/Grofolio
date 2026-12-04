@@ -14,6 +14,21 @@
       "permanent": false
     },
     {
+      "source": "/top-global-ai-marketing-strategies-winning-right-now",
+      "destination": "/blogs/top-global-ai-marketing-strategies-winning-right-now/",
+      "statusCode": 301
+    },
+    {
+      "source": "/top-global-ai-marketing-strategies-winning-right-now/",
+      "destination": "/blogs/top-global-ai-marketing-strategies-winning-right-now/",
+      "statusCode": 301
+    },
+    {
+      "source": "/top-global-ai-marketing-strategies-winning-right-now/:path+",
+      "destination": "/blogs/top-global-ai-marketing-strategies-winning-right-now/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/coca-cola-marketing-strategy-7-brilliant-tactics",
       "destination": "/blogs/coca-cola-marketing-strategy-7-brilliant-tactics/",
       "statusCode": 301
