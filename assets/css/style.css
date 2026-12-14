@@ -5,8 +5,8 @@
 }
 
 :root {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Anton", Impact, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   /* Brand palette aligned with Grofolio vermilion 3D style */
   --brand-espresso: #1b1918;
@@ -50,15 +50,15 @@ html.dark {
   color-scheme: dark;
 }
 
-/* Headings wrap cleanly with Anton display for primary titles & Plus Jakarta Sans for subheads. */
-h1, .prose h1 {
+/* Headings use Bricolage Grotesque; body & UI use Manrope. */
+h1, h2, h3, .prose h1, .prose h2, .prose h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
   text-wrap: balance;
 }
-h2, h3, h4 {
+h4 {
   font-family: var(--font-sans);
   text-wrap: balance;
 }
