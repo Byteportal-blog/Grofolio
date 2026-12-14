@@ -5,22 +5,33 @@
 }
 
 :root {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Anton", Impact, sans-serif;
   --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
-  /* Brand palette from Grofolio design system */
-  --brand-espresso: #27221b;
-  --brand-coral: #fe7264;
+  /* Brand palette aligned with Grofolio vermilion 3D style */
+  --brand-espresso: #1b1918;
+  --brand-coral: #f8481c;
+  --brand-orange: #f8481c;
+  --brand-orange-deep: #dc350e;
+  --brand-bg: #f6f5f1;
   --brand-brown: #423117;
   --brand-white: #ffffff;
 }
 
 ::selection {
-  background: #fe7264;
+  background: #f8481c;
   color: #ffffff;
 }
 
 body {
   font-family: var(--font-sans);
+  background-color: var(--brand-bg);
+  color: var(--brand-espresso);
+}
+
+html.dark body {
+  background-color: #1a1613;
+  color: #e7e5e4;
 }
 
 a {
@@ -28,21 +39,159 @@ a {
 }
 
 .prose a {
-  text-decoration-color: #fe7264;
+  text-decoration-color: #f8481c;
   text-underline-offset: 3px;
 }
 .prose a:hover {
-  color: #fe7264;
+  color: #f8481c;
 }
 
 html.dark {
   color-scheme: dark;
 }
 
-/* Headings wrap cleanly with modern balanced proportions. */
-h1, h2, h3, h4 {
+/* Headings wrap cleanly with Anton display for primary titles & Plus Jakarta Sans for subheads. */
+h1, .prose h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+h2, h3, h4 {
   font-family: var(--font-sans);
   text-wrap: balance;
+}
+
+/* Common Vermilion Header Band & Frosted Pill Nav */
+.grofolio-header-band {
+  background: linear-gradient(155deg, #ff5629 0%, #f8481c 52%, #dc350e 100%);
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) 0 18px;
+  border-bottom: 0 !important;
+}
+.grofolio-nav-pill {
+  width: min(1160px, 92%);
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(14px);
+}
+.grofolio-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+.grofolio-logo-pill img {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+.grofolio-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.grofolio-nav-links a:not(.grofolio-pill-cta) {
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0.92;
+}
+.grofolio-nav-links a:not(.grofolio-pill-cta):hover {
+  opacity: 1;
+}
+.grofolio-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.grofolio-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.grofolio-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: #ffffff;
+}
+.grofolio-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf2f5;
+  color: #f8481c !important;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  box-shadow: 0 10px 20px -8px rgba(130, 24, 0, 0.4), inset 0 2px 3px #ffffff, inset 0 -2px 4px rgba(180, 194, 205, 0.7);
+  transition: transform 0.2s ease;
+}
+.grofolio-pill-cta:hover {
+  transform: translateY(-2px);
+}
+@media (max-width: 860px) {
+  .grofolio-nav-links {
+    display: none;
+  }
+  .grofolio-pill-cta {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Common Footer */
+.grofolio-site-footer {
+  width: min(1160px, 92%);
+  margin: auto;
+  padding: 32px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: #5d5852;
+  border-top: 1px solid rgba(27, 25, 24, 0.12);
+}
+html.dark .grofolio-site-footer {
+  color: #a8a29e;
+  border-top-color: #292524;
+}
+.grofolio-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+.grofolio-footer-links a {
+  text-decoration: none;
+}
+.grofolio-footer-links a:hover {
+  color: #f8481c;
+}
 }
 
 /* Dates and counts line up in the post feed. */
@@ -304,10 +453,137 @@ html.dark .card-3d:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage-3d, .card-3d {
+  .stage-3d, .card-3d, #post-feed > li {
     transition: none;
     transform: none !important;
   }
+}
+
+/* Vermilion Hero Band for /blogs/ */
+.blogs-hero-band {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #ff5629 0%, #f8481c 52%, #dc350e 100%);
+  color: #ffffff;
+  padding: 28px 0 48px;
+}
+.blogs-hero-band::before {
+  content: "";
+  position: absolute;
+  left: -6%;
+  bottom: -24%;
+  width: 58%;
+  height: 92%;
+  background: rgba(255, 255, 255, 0.08);
+  transform: rotate(-7deg);
+  border-radius: 18px;
+  pointer-events: none;
+}
+.blogs-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(1160px, 92%);
+  margin: auto;
+}
+.blogs-hero-inner h1 {
+  color: #ffffff !important;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  margin-top: 10px;
+}
+.blogs-hero-inner p {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+.blogs-back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #edf2f5;
+  color: #f8481c !important;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  box-shadow: 0 10px 20px -8px rgba(130, 24, 0, 0.35), inset 0 2px 3px #ffffff;
+  transition: transform 0.2s ease;
+}
+.blogs-back-pill:hover {
+  transform: translateY(-2px);
+}
+
+/* 3D Tilt Card Grid for /blogs/ #post-feed */
+#post-feed {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+  perspective: 1100px;
+  border: 0 !important;
+}
+#post-feed > li {
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 28px !important;
+  border: 1px solid rgba(27, 25, 24, 0.06) !important;
+  box-shadow: 0 28px 60px -28px rgba(27, 25, 24, 0.22);
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+#post-feed > li:hover {
+  border-color: rgba(248, 72, 28, 0.38) !important;
+}
+#post-feed > li > article {
+  transform: translateZ(24px);
+}
+html.dark #post-feed > li {
+  background: #221d18;
+  border-color: #2e2822 !important;
+  box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.65);
+}
+
+/* Elevated Tactile Card Surface for /blogs/<slug>/ & Inner Pages */
+main > article {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: clamp(22px, 4vw, 44px);
+  border: 1px solid rgba(27, 25, 24, 0.06);
+  box-shadow: 0 28px 60px -28px rgba(27, 25, 24, 0.18);
+}
+html.dark main > article {
+  background: #221d18;
+  border-color: #2e2822;
+  box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.6);
+}
+main > article > header h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+}
+main > a[href="/"],
+main > nav[aria-label="Post navigation"] a[href="/"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #edf2f5;
+  color: #f8481c !important;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  box-shadow: 0 10px 20px -10px rgba(27, 25, 24, 0.25), inset 0 2px 3px #ffffff;
+  transition: transform 0.2s ease;
+}
+main > a[href="/"]:hover,
+main > nav[aria-label="Post navigation"] a[href="/"]:hover {
+  transform: translateY(-2px);
+}
+.prose figure img {
+  border-radius: 18px;
+  box-shadow: 0 18px 40px -24px rgba(27, 25, 24, 0.28);
 }
 
 /* Paper is white: undo the dark palette and let code wrap instead of clipping. */

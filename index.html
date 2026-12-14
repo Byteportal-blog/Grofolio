@@ -136,8 +136,11 @@
       border:1px solid rgba(255,255,255,.22);
       backdrop-filter:blur(14px);
     }
-    .logo{font-family:"Anton",sans-serif;font-size:1.65rem;letter-spacing:.03em;text-decoration:none;color:#fff}
-    nav div{display:flex;gap:22px;align-items:center}
+    .logo-pill{display:inline-flex;align-items:center;background:#fff;padding:5px 12px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(0,0,0,.25);flex-shrink:0}
+    .logo-pill img{height:28px;width:auto;display:block}
+    .icon-btn{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;text-decoration:none;transition:background .18s,border-color .18s}
+    .icon-btn:hover{background:rgba(255,255,255,.24);border-color:#fff}
+    nav div{display:flex;gap:18px;align-items:center}
     nav div a{text-decoration:none;font-weight:600;font-size:.9rem;color:#fff;opacity:.92}
     nav div a:hover{opacity:1}
 
@@ -247,13 +250,21 @@
 
   <div class="hero-band">
     <nav class="w" aria-label="Main">
-      <a class="logo" href="#top">GROFOLIO</a>
+      <a class="logo-pill" href="/" aria-label="grofolio.tech — home">
+        <img src="/assets/grofolio-logo-web.png" alt="Grofolio" width="248" height="88">
+      </a>
       <div>
-        <a href="#services">Services</a>
-        <a href="#approach">Approach</a>
-        <a href="#work">Case studies</a>
+        <a href="/#services">Services</a>
+        <a href="/#approach">Approach</a>
+        <a href="/#work">Case studies</a>
         <a href="/blogs/">Insights</a>
-        <a class="pill-btn" href="#contact" style="padding:9px 20px;font-size:.9rem">Start a Project</a>
+        <a class="icon-btn" href="https://medium.com/@grofolio" target="_blank" rel="noopener noreferrer" aria-label="Grofolio on Medium" title="Follow Grofolio on Medium">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+        </a>
+        <a class="icon-btn" href="https://grofolio.blogspot.com/" target="_blank" rel="noopener noreferrer" aria-label="Grofolio on Blogger" title="Follow Grofolio on Blogger">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.06 2H4.94A2.94 2.94 0 0 0 2 4.94v14.12A2.94 2.94 0 0 0 4.94 22h14.12A2.94 2.94 0 0 0 22 19.06V4.94A2.94 2.94 0 0 0 19.06 2zM15.5 10.5c0 .83-.67 1.5-1.5 1.5H8.5V7h5.5c.83 0 1.5.67 1.5 1.5v2zm0 5c0 .83-.67 1.5-1.5 1.5H8.5v-3.5H14c.83 0 1.5.67 1.5 1.5v.5z"/></svg>
+        </a>
+        <a class="pill-btn" href="/#contact" style="padding:9px 20px;font-size:.9rem">Start a Project</a>
       </div>
     </nav>
 
@@ -426,7 +437,11 @@
   <footer>
     <span>© 2026 grofolio.tech</span>
     <a href="/about/">About</a>
+    <a href="/#services">Services</a>
+    <a href="/#work">Case studies</a>
     <a href="/blogs/">Insights</a>
+    <a href="/#resources">Resources</a>
+    <a href="/#contact">Contact</a>
     <a href="/privacy/">Privacy policy</a>
     <a href="/feed.xml">RSS feed</a>
     <a href="https://medium.com/@grofolio" target="_blank" rel="noopener noreferrer">Medium</a>
