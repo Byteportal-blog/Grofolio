@@ -73,46 +73,169 @@
   }
   </script>
 
-  <meta name="theme-color" content="#e9ece6">
+  <meta name="theme-color" content="#f8481c">
   <meta name="google-site-verification" content="vFDwFq_qdr92sgUyLYGcNxoMmtQ-EAQUm4gJ0JtoRnI" />
   <link rel="icon" href="/assets/favicon-32x32.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/grofolio-icon-192.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#e9ece6;--surf:#f8f9f6;--ink:#27221b;--mute:#62604f;--leaf:#2f6b4f;--brass:#b88a3e;--on:#fff;--sh:0 30px 60px -30px #27221b55;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-    *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
-    body{background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
-    body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-    h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;letter-spacing:-.025em}
-    h1{font-size:clamp(2.7rem,6vw,5rem)}h2{font-size:clamp(2rem,4vw,3.2rem);max-width:18ch;margin-bottom:40px}h3{font-size:1.35rem;margin-bottom:10px}
-    a{color:inherit}p{color:var(--mute);max-width:60ch}
-    .w,section,footer{width:min(1160px,92%);margin:auto}section{padding:90px 0}
-    nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:9;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 12px 10px 22px;border-radius:99px;background:color-mix(in srgb,var(--surf) 80%,transparent);backdrop-filter:blur(14px);box-shadow:var(--sh)}
-    .logo{font-size:1.4rem;font-weight:700;text-decoration:none}nav div{display:flex;gap:24px;align-items:center}nav div a{text-decoration:none;font-weight:600;font-size:.92rem}
-    .btn{display:inline-block;background:var(--ink);color:var(--bg)!important;border:0;border-radius:99px;padding:13px 24px;font:600 .95rem Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s}
-    .btn:hover{transform:translateY(-3px)}.alt{background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--mute)}
-    .hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;padding:56px 0}.hero p{font-size:1.12rem;margin:22px 0 30px}.row{display:flex;gap:12px;flex-wrap:wrap}
-    #stage{height:460px;cursor:grab;touch-action:pan-y}#stage canvas{display:block}
-    .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tabs button{font:600 .9rem Manrope,sans-serif;color:var(--ink);background:transparent;border:0;border-top:3px solid #8885;padding:10px 2px;text-align:left;cursor:pointer}.tabs button[aria-pressed=true]{border-color:var(--leaf)}#info{min-height:3.3em;font-size:.95rem}
+    :root{
+      --orange:#f8481c;
+      --orange-deep:#dc350e;
+      --bg:#f6f5f1;
+      --surf:#ffffff;
+      --ink:#1b1918;
+      --mute:#5d5852;
+      --pill:#edf2f5;
+      --sh:0 28px 60px -28px rgba(27,25,24,.22);
+      --pill-sh:0 12px 24px -8px rgba(130,24,0,.42), inset 0 2px 4px #ffffff, inset 0 -3px 6px rgba(180,194,205,.7);
+      color-scheme:light;
+    }
+    *{box-sizing:border-box;margin:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden}
+    h1,h2,.disp{font-family:"Anton",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.96;text-transform:none}
+    h1{font-size:clamp(3.2rem,8vw,6.4rem);color:#fff}
+    h2{font-size:clamp(2.2rem,4.8vw,3.6rem);max-width:16ch;margin-bottom:34px;color:var(--ink)}
+    h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:8px;letter-spacing:-.02em}
+    a{color:inherit}
+    p{color:var(--mute);max-width:58ch}
+    .w,section,footer{width:min(1160px,92%);margin:auto}
+    section{padding:84px 0}
+
+    /* Full-bleed vibrant vermilion hero band */
+    .hero-band{
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(155deg,#ff5629 0%,var(--orange) 52%,var(--orange-deep) 100%);
+      color:#fff;
+      padding:calc(env(safe-area-inset-top,0px) + 18px) 0 76px;
+    }
+    /* Subtle tilted geometric plane matching reference */
+    .hero-band::before{
+      content:"";
+      position:absolute;
+      left:-6%;
+      bottom:-14%;
+      width:62%;
+      height:74%;
+      background:rgba(255,255,255,.075);
+      transform:rotate(-7deg);
+      border-radius:18px;
+      pointer-events:none;
+    }
+
+    nav{
+      position:relative;z-index:9;
+      display:flex;justify-content:space-between;align-items:center;gap:16px;
+      padding:10px 14px 10px 22px;border-radius:99px;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.22);
+      backdrop-filter:blur(14px);
+    }
+    .logo{font-family:"Anton",sans-serif;font-size:1.65rem;letter-spacing:.03em;text-decoration:none;color:#fff}
+    nav div{display:flex;gap:22px;align-items:center}
+    nav div a{text-decoration:none;font-weight:600;font-size:.9rem;color:#fff;opacity:.92}
+    nav div a:hover{opacity:1}
+
+    /* Tactile 3D embossed pill CTA from reference */
+    .pill-btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      background:var(--pill);
+      color:var(--orange)!important;
+      border:0;border-radius:999px;
+      padding:14px 32px;
+      font:700 1.02rem "Anton",sans-serif;
+      letter-spacing:.03em;
+      text-decoration:none;cursor:pointer;
+      box-shadow:var(--pill-sh);
+      transition:transform .22s ease, box-shadow .22s ease;
+    }
+    .pill-btn:hover{transform:translateY(-3px)}
+    .pill-btn.dark{
+      background:var(--ink);
+      color:#fff!important;
+      box-shadow:0 14px 26px -10px rgba(27,25,24,.5);
+    }
+    .ghost-btn{
+      display:inline-flex;align-items:center;gap:8px;
+      background:transparent;color:#fff!important;
+      border:1.5px solid rgba(255,255,255,.55);
+      border-radius:999px;padding:13px 26px;
+      font:600 .95rem "Plus Jakarta Sans",sans-serif;
+      text-decoration:none;transition:background .2s,border-color .2s;
+    }
+    .ghost-btn:hover{background:rgba(255,255,255,.12);border-color:#fff}
+
+    .hero{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px;padding:48px 0 12px}
+    .plus-list{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:7px}
+    .plus-list li{display:flex;align-items:center;gap:12px;font-size:1.05rem;font-weight:500;color:rgba(255,255,255,.94)}
+    .plus-list li::before{content:"+";font-weight:700;font-size:1.15rem;color:#fff}
+    .hero-sub{color:rgba(255,255,255,.9);font-size:1.08rem;margin:20px 0 28px;max-width:48ch}
+    .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+    #stage{height:430px;cursor:grab;touch-action:pan-y}#stage canvas{display:block}
+    .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+    .tabs button{font:600 .88rem "Plus Jakarta Sans",sans-serif;color:rgba(255,255,255,.78);background:transparent;border:0;border-top:3px solid rgba(255,255,255,.25);padding:10px 2px;text-align:left;cursor:pointer}
+    .tabs button[aria-pressed=true]{border-color:#fff;color:#fff}
+    #info{min-height:3.2em;font-size:.92rem;color:rgba(255,255,255,.88)}
+
     .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));perspective:1100px}
-    .card{background:var(--surf);border-radius:28px;padding:30px;box-shadow:var(--sh);transform-style:preserve-3d;transition:transform .2s;text-decoration:none;display:block}
-    .card>*{transform:translateZ(28px)}
-    .orb{width:58px;height:58px;border-radius:50%;margin-bottom:40px;background:radial-gradient(circle at 32% 28%,#fff9,transparent 40%),var(--leaf);box-shadow:0 14px 22px -8px var(--leaf)}
-    .card:nth-child(even) .orb{background-color:var(--brass);box-shadow:0 14px 22px -8px var(--brass)}
-    .why{display:grid;grid-template-columns:1fr 1fr;gap:50px}.why li{list-style:none;padding:22px 0;border-top:1px solid #8884}.why ul{padding:0}
+    .card{
+      background:var(--surf);border-radius:26px;padding:28px;
+      box-shadow:var(--sh);border:1px solid rgba(27,25,24,.06);
+      transform-style:preserve-3d;transition:transform .2s,border-color .2s;
+      text-decoration:none;display:block
+    }
+    .card:hover{border-color:rgba(248,72,28,.35)}
+    .card>*{transform:translateZ(26px)}
+    .orb{
+      width:52px;height:52px;border-radius:50%;margin-bottom:28px;
+      background:radial-gradient(circle at 32% 28%,#fff9,transparent 42%),var(--orange);
+      box-shadow:0 14px 22px -8px rgba(248,72,28,.55)
+    }
+    .card:nth-child(even) .orb{background-color:var(--ink);box-shadow:0 14px 22px -8px rgba(27,25,24,.4)}
+
+    .why{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+    .why ul{padding:0}.why li{list-style:none;padding:20px 0;border-top:1px solid rgba(27,25,24,.12)}
+
     ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end}
-    ol li{background:var(--surf);border-radius:20px 20px 8px 8px;padding:20px;box-shadow:0 10px 0 var(--leaf),var(--sh);min-height:210px}ol li:nth-child(2){min-height:240px}ol li:nth-child(3){min-height:270px}ol li:nth-child(4){min-height:300px}ol li:nth-child(5){min-height:330px}
-    ol b{display:block;font:700 2.4rem "Bricolage Grotesque",sans-serif;color:var(--brass)}ol p{font-size:.92rem}
-    .card p+p{margin-top:12px}.out{color:var(--leaf);font-weight:600}
-    .res{display:flex;flex-wrap:wrap;gap:12px}.res a{background:var(--surf);padding:14px 22px;border-radius:99px;text-decoration:none;font-weight:600;box-shadow:var(--sh)}
-    .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:var(--surf);border-radius:36px;padding:clamp(24px,5vw,60px);box-shadow:var(--sh)}
-    form{display:grid;gap:12px}label{font-weight:600;font-size:.9rem;display:grid;gap:4px}input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid #8886;border-radius:14px;padding:11px 14px}
-    footer{padding:30px 0;display:flex;flex-wrap:wrap;gap:20px;font-size:.9rem}
-    :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
-    @media(max-width:860px){.hero,.why,.contact{grid-template-columns:1fr}nav div a:not(.btn){display:none}#stage{height:360px}ol{grid-template-columns:1fr}ol li{min-height:0!important}}
+    ol li{background:var(--surf);border-radius:20px 20px 10px 10px;padding:20px;box-shadow:0 9px 0 var(--orange),var(--sh);min-height:200px}
+    ol li:nth-child(2){min-height:230px}ol li:nth-child(3){min-height:260px}ol li:nth-child(4){min-height:290px}ol li:nth-child(5){min-height:320px}
+    ol b{display:block;font:400 2.5rem "Anton",sans-serif;color:var(--orange);margin-bottom:6px}
+    ol p{font-size:.92rem}
+
+    .card p+p{margin-top:10px}.out{color:var(--orange);font-weight:700}
+    .res{display:flex;flex-wrap:wrap;gap:12px}
+    .res a{background:var(--surf);padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid rgba(27,25,24,.08);box-shadow:var(--sh);transition:transform .2s,border-color .2s}
+    .res a:hover{transform:translateY(-2px);border-color:var(--orange);color:var(--orange)}
+
+    .contact{
+      display:grid;grid-template-columns:1fr 1fr;gap:40px;
+      background:linear-gradient(155deg,#ff5629 0%,var(--orange) 60%,var(--orange-deep) 100%);
+      color:#fff;border-radius:32px;padding:clamp(26px,5vw,56px);box-shadow:var(--sh)
+    }
+    .contact h2,.contact p{color:#fff}
+    .contact p{opacity:.92}
+    form{display:grid;gap:12px}
+    label{font-weight:600;font-size:.88rem;display:grid;gap:4px;color:#fff}
+    input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:0;border-radius:14px;padding:12px 14px}
+    #msg{font-size:.88rem;color:#fff}
+
+    footer{padding:34px 0;display:flex;flex-wrap:wrap;gap:20px;font-size:.9rem;border-top:1px solid rgba(27,25,24,.1)}
+    :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+    .hero-band :focus-visible{outline-color:#fff}
+
+    @media(max-width:860px){
+      .hero,.why,.contact{grid-template-columns:1fr}
+      nav div a:not(.pill-btn){display:none}
+      #stage{height:340px}
+      ol{grid-template-columns:1fr}
+      ol li{min-height:0!important}
+    }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
 </head>
@@ -122,59 +245,68 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <nav class="w" aria-label="Main">
-    <a class="logo" href="#top">Grofolio</a>
-    <div>
-      <a href="#services">Services</a>
-      <a href="#approach">Approach</a>
-      <a href="#work">Case studies</a>
-      <a href="/blogs/">Insights</a>
-      <a class="btn" href="#contact">Start a project</a>
-    </div>
-  </nav>
+  <div class="hero-band">
+    <nav class="w" aria-label="Main">
+      <a class="logo" href="#top">GROFOLIO</a>
+      <div>
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#work">Case studies</a>
+        <a href="/blogs/">Insights</a>
+        <a class="pill-btn" href="#contact" style="padding:9px 20px;font-size:.9rem">Start a Project</a>
+      </div>
+    </nav>
 
-  <header class="w hero" id="top">
-    <div>
-      <h1>Turn your digital presence into business growth.</h1>
-      <p>We help businesses grow through strategic digital marketing, SEO, creative content and data-driven solutions.</p>
-      <div class="row">
-        <a class="btn" href="#services">Explore our services</a>
-        <a class="btn alt" href="/blogs/">Read marketing insights</a>
+    <header class="w hero" id="top">
+      <div>
+        <ul class="plus-list">
+          <li>SEO &amp; Organic Growth</li>
+          <li>Social Media Marketing</li>
+          <li>Video &amp; Content Creation</li>
+          <li>Digital Marketing Strategy</li>
+        </ul>
+        <h1>Creative Growth</h1>
+        <p class="hero-sub">We help businesses grow through strategic digital marketing, SEO, creative content and data-driven solutions.</p>
+        <div class="row">
+          <a class="pill-btn" href="#services">Discover Now</a>
+          <a class="ghost-btn" href="/blogs/">Explore Insights &rarr;</a>
+        </div>
       </div>
-    </div>
-    <div>
-      <div id="stage" role="img" aria-label="Three stacked layers: strategy, visibility and conversion"></div>
-      <div class="tabs">
-        <button type="button" aria-pressed="true">Strategy</button>
-        <button type="button" aria-pressed="false">Visibility</button>
-        <button type="button" aria-pressed="false">Conversion</button>
+
+      <div>
+        <div id="stage" role="img" aria-label="Three stacked layers: strategy, visibility and conversion"></div>
+        <div class="tabs">
+          <button type="button" aria-pressed="true">Strategy</button>
+          <button type="button" aria-pressed="false">Visibility</button>
+          <button type="button" aria-pressed="false">Conversion</button>
+        </div>
+        <p id="info">Positioning and goals, built on audience and market intelligence.</p>
       </div>
-      <p id="info">Positioning and goals, built on audience and market intelligence.</p>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <main>
     <section id="services">
-      <h2>Focused services built for real growth</h2>
+      <h2>Focused Services Built for Real Growth</h2>
       <div class="grid">
         <article class="card">
           <div class="orb"></div>
-          <h3>SEO and organic growth</h3>
+          <h3>SEO &amp; Organic Growth</h3>
           <p>Improve search visibility and attract relevant visitors through technical SEO, search-intent architecture and structured content.</p>
         </article>
         <article class="card">
           <div class="orb"></div>
-          <h3>Social media marketing</h3>
+          <h3>Social Media Marketing</h3>
           <p>Build brand awareness and engagement with platform-native campaigns designed to earn attention and shares.</p>
         </article>
         <article class="card">
           <div class="orb"></div>
-          <h3>Video and content creation</h3>
+          <h3>Video &amp; Content Creation</h3>
           <p>Editorial content, copywriting and visual assets that communicate your brand clearly and build trust.</p>
         </article>
         <article class="card">
           <div class="orb"></div>
-          <h3>Digital marketing strategy</h3>
+          <h3>Digital Marketing Strategy</h3>
           <p>Practical roadmaps tied to business objectives, regional demand and acquisition efficiency.</p>
         </article>
       </div>
@@ -182,8 +314,8 @@
 
     <section class="why">
       <div>
-        <h2>Marketing should deliver more than visibility.</h2>
-        <p>Traffic without commercial clarity wastes budget. We pair editorial depth with disciplined execution, never empty promises or guaranteed-ranking gimmicks.</p>
+        <h2>Marketing Should Deliver More Than Visibility</h2>
+        <p>Traffic without commercial clarity wastes budget. We pair editorial depth with disciplined execution—never empty promises or guaranteed-ranking gimmicks.</p>
       </div>
       <ul>
         <li>
@@ -202,19 +334,19 @@
     </section>
 
     <section id="approach">
-      <h2>How we work</h2>
+      <h2>How We Work</h2>
       <ol>
-        <li><b>1</b><h3>Understand</h3><p>Your business, audience and challenges.</p></li>
-        <li><b>2</b><h3>Research</h3><p>Competitors, market opportunities and customer behaviour.</p></li>
-        <li><b>3</b><h3>Strategise</h3><p>A practical marketing strategy.</p></li>
-        <li><b>4</b><h3>Execute</h3><p>SEO, content and marketing campaigns.</p></li>
-        <li><b>5</b><h3>Optimise</h3><p>Measure performance and keep improving.</p></li>
+        <li><b>01</b><h3>Understand</h3><p>Your business, audience and challenges.</p></li>
+        <li><b>02</b><h3>Research</h3><p>Competitors, market opportunities and customer behaviour.</p></li>
+        <li><b>03</b><h3>Strategise</h3><p>A practical marketing strategy.</p></li>
+        <li><b>04</b><h3>Execute</h3><p>SEO, content and marketing campaigns.</p></li>
+        <li><b>05</b><h3>Optimise</h3><p>Measure performance and keep improving.</p></li>
       </ol>
     </section>
 
     <section id="work">
-      <h2>Ideas into measurable growth</h2>
-      <p style="margin:-24px 0 30px">Self-initiated marketing and SEO experiments.</p>
+      <h2>Ideas Into Measurable Growth</h2>
+      <p style="margin:-16px 0 30px">Self-initiated marketing and SEO experiments.</p>
       <div class="grid">
         <article class="card">
           <h3>Dual-Visibility Lab</h3>
@@ -223,13 +355,13 @@
           <p class="out">100% machine-readable coverage across 14+ guides.</p>
         </article>
         <article class="card">
-          <h3>Indexing and schema audit</h3>
+          <h3>Indexing and Schema Audit</h3>
           <p><strong>Problem:</strong> Outdated titles, non-canonical duplicates and unparsable JSON-LD.</p>
           <p><strong>Strategy:</strong> Canonical redirects, intent-aligned titles and automated JSON-LD validation.</p>
           <p class="out">Zero schema or broken-link errors across all 23 pages.</p>
         </article>
         <article class="card">
-          <h3>7 unconventional playbooks</h3>
+          <h3>7 Unconventional Playbooks</h3>
           <p><strong>Problem:</strong> Smaller brands are outspent in paid ad auctions.</p>
           <p><strong>Strategy:</strong> Execution frameworks adapting earned-media and proof campaigns.</p>
           <p class="out">Syndicated on grofolio.tech, Medium and Blogger.</p>
@@ -238,39 +370,39 @@
     </section>
 
     <section id="insights">
-      <h2>Latest marketing insights</h2>
+      <h2>Latest Marketing Insights</h2>
       <div class="grid">
         <a class="card" href="/blogs/top-global-ai-marketing-strategies-winning-right-now/">
-          <h3>Top global AI marketing strategies winning right now</h3>
-          <p>AI marketing, 6 min read</p>
+          <h3>Top Global AI Marketing Strategies Winning Right Now</h3>
+          <p>AI marketing · 6 min read</p>
         </a>
         <a class="card" href="/blogs/coca-cola-marketing-strategy-7-brilliant-tactics/">
-          <h3>Coca-Cola’s marketing strategy: 7 tactics</h3>
-          <p>Brand strategy, 6 min read</p>
+          <h3>Coca-Cola’s Marketing Strategy: 7 Tactics</h3>
+          <p>Brand strategy · 6 min read</p>
         </a>
         <a class="card" href="/blogs/india-delimitation-2026-business-opportunities/">
-          <h3>What Delimitation 2026 could mean for businesses</h3>
-          <p>Regional SEO, 6 min read</p>
+          <h3>What Delimitation 2026 Could Mean for Businesses</h3>
+          <p>Regional SEO · 6 min read</p>
         </a>
       </div>
     </section>
 
     <section id="resources">
-      <h2>Learn, apply, grow</h2>
+      <h2>Learn. Apply. Grow.</h2>
       <div class="res">
-        <a href="/blogs/google-showing-old-title-after-update/">Website SEO checklist</a>
-        <a href="/blogs/participation-marketing-strategy/">Social media content calendar</a>
-        <a href="/blogs/b2b-digital-marketing-strategy/">Marketing strategy template</a>
-        <a href="/blogs/competitor-hijacking-marketing-strategy/">Competitor analysis template</a>
-        <a href="/blogs/coca-cola-marketing-plan-objectives-and-strategy/">Campaign planning guide</a>
+        <a href="/blogs/google-showing-old-title-after-update/">Website SEO Checklist</a>
+        <a href="/blogs/participation-marketing-strategy/">Social Media Content Calendar</a>
+        <a href="/blogs/b2b-digital-marketing-strategy/">Marketing Strategy Template</a>
+        <a href="/blogs/competitor-hijacking-marketing-strategy/">Competitor Analysis Template</a>
+        <a href="/blogs/coca-cola-marketing-plan-objectives-and-strategy/">Campaign Planning Guide</a>
       </div>
     </section>
 
     <section id="contact">
       <div class="contact">
         <div>
-          <h2>Ready to grow your business online?</h2>
-          <p>Tell us about your business and what you want to achieve.</p>
+          <h2>Ready to Grow Your Business Online?</h2>
+          <p>Let's understand your business goals and find the right digital marketing strategy. Tell us about your project.</p>
         </div>
         <form id="f">
           <label>Your name<input name="name" type="text" required></label>
@@ -284,7 +416,7 @@
             </select>
           </label>
           <label>Project details<textarea name="details" rows="3"></textarea></label>
-          <button class="btn" type="submit">Request a consultation</button>
+          <button class="pill-btn" type="submit" style="justify-self:start">Request a Consultation</button>
           <p id="msg" role="status"></p>
         </form>
       </div>
@@ -352,8 +484,8 @@
       C.position.set(0, 5.2, 13);
       C.lookAt(0, .2, 0);
 
-      S.add(new THREE.HemisphereLight(0xffffff, 0x403628, .75));
-      const L = new THREE.DirectionalLight(0xffffff, .8);
+      S.add(new THREE.HemisphereLight(0xffffff, 0x3b1a10, .85));
+      const L = new THREE.DirectionalLight(0xffffff, .85);
       L.position.set(4, 9, 6);
       L.castShadow = true;
       S.add(L);
@@ -361,7 +493,7 @@
       const G = new THREE.Group();
       S.add(G);
 
-      const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .3, metalness: .25 });
+      const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .28, metalness: .18 });
       const slab = (s, c) => {
         const h = s / 2 - .35;
         const p = new THREE.Shape();
@@ -377,16 +509,16 @@
         return m;
       };
 
-      const slabs = [slab(4.4, 0x3a3228), slab(3.4, 0x2f6b4f), slab(2.4, 0xc69a4b)];
+      const slabs = [slab(4.4, 0x1b1918), slab(3.4, 0xedf2f5), slab(2.4, 0xffd166)];
       const pts = [];
       for (let i = 0; i <= 80; i++) {
         const t = i / 80, a = t * Math.PI * 3, r = 3.2 - t * 2.4;
         pts.push(new THREE.Vector3(Math.cos(a) * r, -1.6 + t * 4.6, Math.sin(a) * r));
       }
       const curve = new THREE.CatmullRomCurve3(pts);
-      G.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 200, .035, 8), mat(0x6fae89)));
+      G.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 200, .035, 8), mat(0xffffff)));
       const dots = [0, 1, 2, 3, 4].map(() => {
-        const m = new THREE.Mesh(new THREE.SphereGeometry(.13, 20, 20), mat(0xf0c778));
+        const m = new THREE.Mesh(new THREE.SphereGeometry(.13, 20, 20), mat(0xffd166));
         G.add(m);
         return m;
       });
@@ -420,7 +552,7 @@
         slabs.forEach((m, i) => {
           const y = -1.5 + i * 1.15 + (i == active ? .35 : 0) + (1 - ease) * (i + 1) * 2;
           m.position.y += (y - m.position.y) * (still ? 1 : .09);
-          m.material.emissive.setHex(i == active ? 0x1c1a10 : 0);
+          m.material.emissive.setHex(i == active ? 0x221610 : 0);
         });
         dots.forEach((d, i) => d.position.copy(curve.getPoint(((still ? 0 : s * .06) + i / 5) % 1)));
         R.render(S, C);
