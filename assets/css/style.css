@@ -155,9 +155,32 @@ h4 {
   .grofolio-nav-links {
     display: none;
   }
+  .grofolio-nav-pill {
+    padding: 8px 10px 8px 12px;
+    gap: 8px;
+  }
+  .grofolio-logo-pill {
+    padding: 4px 10px;
+  }
+  .grofolio-logo-pill img {
+    height: 22px;
+  }
+  .grofolio-nav-actions {
+    gap: 6px;
+  }
+  .grofolio-icon-btn {
+    width: 32px;
+    height: 32px;
+  }
   .grofolio-pill-cta {
-    padding: 8px 14px;
-    font-size: 0.85rem;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 400px) {
+  .grofolio-icon-btn[href] {
+    display: none;
   }
 }
 
