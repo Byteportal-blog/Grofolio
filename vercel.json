@@ -24,6 +24,21 @@
       "statusCode": 301
     },
     {
+      "source": "/meta-marketing-strategy-over-tech-giants",
+      "destination": "/blogs/meta-marketing-strategy-over-tech-giants/",
+      "statusCode": 301
+    },
+    {
+      "source": "/meta-marketing-strategy-over-tech-giants/",
+      "destination": "/blogs/meta-marketing-strategy-over-tech-giants/",
+      "statusCode": 301
+    },
+    {
+      "source": "/meta-marketing-strategy-over-tech-giants/:path+",
+      "destination": "/blogs/meta-marketing-strategy-over-tech-giants/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/top-global-ai-marketing-strategies-winning-right-now",
       "destination": "/blogs/top-global-ai-marketing-strategies-winning-right-now/",
       "statusCode": 301
