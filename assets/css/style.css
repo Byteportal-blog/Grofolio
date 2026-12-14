@@ -272,11 +272,42 @@ pre {
 }
 
 /* Fallback layout: keeps the page readable if the Tailwind CDN never arrives.
-   Same values as Tailwind's max-w-3xl / px-4, so nothing changes when it does. */
-main {
+   Zero specificity so wider agency layouts can override cleanly. */
+:where(main) {
   max-width: 48rem;
   margin-inline: auto;
   padding-inline: 1rem;
+}
+
+/* Restrained 3D perspective stage for Grofolio Growth Architecture */
+.scene-3d {
+  perspective: 1100px;
+}
+.stage-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.layer-depth-1 { transform: translateZ(18px); }
+.layer-depth-2 { transform: translateZ(36px); }
+.layer-depth-3 { transform: translateZ(54px); }
+
+.card-3d {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.card-3d:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -12px rgba(39, 34, 27, 0.14);
+}
+html.dark .card-3d:hover {
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-3d, .card-3d {
+    transition: none;
+    transform: none !important;
+  }
 }
 
 /* Paper is white: undo the dark palette and let code wrap instead of clipping. */

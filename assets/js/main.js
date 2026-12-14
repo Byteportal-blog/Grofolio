@@ -178,3 +178,53 @@
     if (window.hljs) hljs.highlightElement(code);
   });
 })();
+
+// Interactive 3D perspective tilt on hero stage (desktop, respects reduced motion).
+(function () {
+  const stage = document.querySelector('[data-tilt-stage]');
+  if (!stage) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+
+  const parent = stage.parentElement;
+  if (!parent) return;
+
+  parent.addEventListener('mousemove', function (e) {
+    const rect = parent.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    stage.style.transform = `rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg)`;
+  });
+
+  parent.addEventListener('mouseleave', function () {
+    stage.style.transform = 'rotateY(-4deg) rotateX(3deg)';
+  });
+})();
+
+// Lightweight consultation enquiry handler (no backend required).
+(function () {
+  const form = document.getElementById('enquiry-form');
+  const status = document.getElementById('enquiry-status');
+  if (!form || !status) return;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const goal = String(data.get('goal') || '').trim();
+    const details = String(data.get('details') || '').trim();
+
+    if (!name || !email) {
+      status.textContent = 'Please enter your name and email address.';
+      status.hidden = false;
+      return;
+    }
+
+    const subject = encodeURIComponent(`Grofolio Consultation Request — ${goal || 'Digital Growth'}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nFocus: ${goal}\n\nProject Details:\n${details}`);
+    window.location.href = `mailto:hello@grofolio.tech?subject=${subject}&body=${body}`;
+    status.textContent = 'Opening your email client to send your project brief to hello@grofolio.tech.';
+    status.hidden = false;
+  });
+})();
