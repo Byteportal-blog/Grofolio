@@ -3,7 +3,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
-  const scriptUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
+  const scriptUrl = (process.env.GOOGLE_APPS_SCRIPT_URL || '').trim();
   if (!scriptUrl) {
     return res.status(500).json({ ok: false, error: 'Missing GOOGLE_APPS_SCRIPT_URL' });
   }
@@ -19,15 +19,23 @@ export default async function handler(req, res) {
 
     const upstream = await fetch(scriptUrl, {
       method: 'POST',
-      body: params,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: params.toString(),
+      redirect: 'follow',
     });
 
+    const text = await upstream.text();
     if (!upstream.ok) {
-      return res.status(502).json({ ok: false, error: 'Upstream error' });
+      return res.status(502).json({
+        ok: false,
+        error: 'Upstream error',
+        status: upstream.status,
+        detail: text.slice(0, 200),
+      });
     }
 
     return res.status(200).json({ ok: true });
   } catch (err) {
-    return res.status(500).json({ ok: false, error: 'Submission failed' });
+    return res.status(500).json({ ok: false, error: err.message || 'Submission failed' });
   }
 }
