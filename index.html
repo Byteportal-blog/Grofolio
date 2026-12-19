@@ -1110,17 +1110,25 @@
         btn.setAttribute('aria-expanded', 'false');
       }));
     })();
-    document.getElementById('f').onsubmit = e => {
+    document.getElementById('f').onsubmit = async e => {
       e.preventDefault();
-      const fd = new FormData(e.target);
-      const name = String(fd.get('name') || '').trim();
-      const email = String(fd.get('email') || '').trim();
-      const goal = String(fd.get('goal') || '').trim();
-      const details = String(fd.get('details') || '').trim();
-      const subject = encodeURIComponent(`Grofolio Consultation Request — ${goal || 'Digital Growth'}`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nFocus: ${goal}\n\nProject Details:\n${details}`);
-      window.location.href = `mailto:hello@grofolio.tech?subject=${subject}&body=${body}`;
-      document.getElementById('msg').textContent = 'Opening your email client to send your consultation brief to hello@grofolio.tech.';
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const msg = document.getElementById('msg');
+      const endpoint = 'https://script.google.com/macros/s/AKfycbzy1A1yatReUf3BFinsu8YQjJ63FFZ719xE6VHl5r7ynx0teds-LQWN4lMUjMkW__eENA/exec';
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      msg.textContent = '';
+      try {
+        await fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
+        form.reset();
+        msg.textContent = 'Thank you! Your consultation request has been received.';
+      } catch (err) {
+        msg.textContent = 'Unable to send right now. Please try again in a moment.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Request a Consultation';
+      }
     };
 
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1276,6 +1284,25 @@
       return group;
     }
 
+    function createGradientBlackTexture() {
+      const size = 512;
+      const canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#4a3538');
+      grad.addColorStop(0.5, '#291c1e');
+      grad.addColorStop(1, '#12090b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.repeat.set(1 / 2.95, 1 / 2.15);
+      texture.offset.set(0.5, 0.5);
+      texture.needsUpdate = true;
+      return texture;
+    }
+
     function createDropShadowTexture() {
       const size = 512;
       const canvas = document.createElement('canvas');
@@ -1338,7 +1365,7 @@
       cardGeometry.rotateX(-Math.PI / 2);
       const halfCardHeight = (0.13 + 0.04 * 2) / 2;
 
-      const topCardMat = new THREE.MeshPhysicalMaterial({ color: 0x1c1818, roughness: 0.34, metalness: 0.14, clearcoat: 0.38, clearcoatRoughness: 0.24 });
+      const topCardMat = new THREE.MeshPhysicalMaterial({ map: createGradientBlackTexture(), roughness: 0.28, metalness: 0.18, clearcoat: 0.55, clearcoatRoughness: 0.18 });
       const midCardMat = new THREE.MeshPhysicalMaterial({ color: 0xf5f2f2, roughness: 0.28, metalness: 0.04, clearcoat: 0.42, clearcoatRoughness: 0.18 });
       const botCardMat = new THREE.MeshPhysicalMaterial({ color: 0xe31b23, roughness: 0.22, metalness: 0.1, clearcoat: 0.85, clearcoatRoughness: 0.12 });
 

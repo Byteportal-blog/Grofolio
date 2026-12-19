@@ -8,19 +8,22 @@
   --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
-  /* Brand palette aligned with Grofolio vermilion 3D style */
+  /* Brand palette aligned with Grofolio Obsidian & Crimson Red hero style */
   --brand-espresso: #1b1918;
-  --brand-coral: #f8481c;
-  --brand-orange: #f8481c;
-  --brand-orange-deep: #dc350e;
+  --brand-coral: #C51723;
+  --brand-orange: #C51723;
+  --brand-orange-deep: #820614;
+  --brand-burgundy: #46010C;
+  --brand-near-black: #120103;
+  --brand-soft-white: #F5F1F1;
   --brand-bg: #f6f5f1;
-  --brand-brown: #423117;
+  --brand-brown: #493134;
   --brand-white: #ffffff;
 }
 
 ::selection {
-  background: #f8481c;
-  color: #ffffff;
+  background: #C51723;
+  color: #F5F1F1;
 }
 
 body {
@@ -39,11 +42,11 @@ a {
 }
 
 .prose a {
-  text-decoration-color: #f8481c;
+  text-decoration-color: #C51723;
   text-underline-offset: 3px;
 }
 .prose a:hover {
-  color: #f8481c;
+  color: #C51723;
 }
 
 html.dark {
@@ -63,9 +66,11 @@ h4 {
   text-wrap: balance;
 }
 
-/* Common Vermilion Header Band & Frosted Pill Nav */
+/* Common Obsidian & Crimson Header Band & Frosted Pill Nav */
 .grofolio-header-band {
-  background: linear-gradient(155deg, #ff5629 0%, #f8481c 52%, #dc350e 100%);
+  background:
+    radial-gradient(circle at 76% 52%, rgba(197, 23, 35, .88) 0%, rgba(130, 6, 20, .72) 28%, rgba(70, 1, 12, .55) 52%, rgba(18, 1, 3, .98) 82%),
+    #0c0204;
   padding: calc(env(safe-area-inset-top, 0px) + 14px) 0 18px;
   border-bottom: 0 !important;
 }
@@ -76,11 +81,12 @@ h4 {
   justify-content: space-between;
   align-items: center;
   gap: 14px;
-  padding: 8px 12px 8px 16px;
+  padding: 10px 14px 10px 22px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(14px);
+  background: rgba(18, 1, 3, 0.72);
+  border: 1px solid rgba(245, 241, 241, 0.14);
+  box-shadow: 0 18px 40px -18px #120103;
+  backdrop-filter: blur(16px);
 }
 .grofolio-logo-pill {
   display: inline-flex;
@@ -136,20 +142,21 @@ h4 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #edf2f5;
-  color: #f8481c !important;
+  background: linear-gradient(135deg, #C51723, #820614);
+  color: #F5F1F1 !important;
   border: 0;
   border-radius: 999px;
-  padding: 9px 18px;
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  letter-spacing: 0.03em;
+  padding: 9px 20px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9rem;
   text-decoration: none;
-  box-shadow: 0 10px 20px -8px rgba(130, 24, 0, 0.4), inset 0 2px 3px #ffffff, inset 0 -2px 4px rgba(180, 194, 205, 0.7);
-  transition: transform 0.2s ease;
+  box-shadow: 0 0 24px rgba(197, 23, 35, .48), 0 8px 18px -6px #120103;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .grofolio-pill-cta:hover {
   transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(197, 23, 35, .7), 0 12px 22px -6px #120103;
 }
 @media (max-width: 860px) {
   .grofolio-nav-links {
@@ -213,7 +220,7 @@ html.dark .grofolio-site-footer {
   text-decoration: none;
 }
 .grofolio-footer-links a:hover {
-  color: #f8481c;
+  color: #C51723;
 }
 }
 
@@ -482,24 +489,26 @@ html.dark .card-3d:hover {
   }
 }
 
-/* Vermilion Hero Band for /blogs/ */
+/* Obsidian & Crimson Hero Band for /blogs/ */
 .blogs-hero-band {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(155deg, #ff5629 0%, #f8481c 52%, #dc350e 100%);
-  color: #ffffff;
+  background:
+    radial-gradient(circle at 76% 52%, rgba(197, 23, 35, .92) 0%, rgba(130, 6, 20, .72) 28%, rgba(70, 1, 12, .55) 52%, rgba(18, 1, 3, .98) 82%),
+    #0c0204;
+  color: #F5F1F1;
   padding: 28px 0 48px;
 }
 .blogs-hero-band::before {
   content: "";
   position: absolute;
-  left: -6%;
-  bottom: -24%;
-  width: 58%;
-  height: 92%;
-  background: rgba(255, 255, 255, 0.08);
-  transform: rotate(-7deg);
-  border-radius: 18px;
+  left: -8%;
+  bottom: -34%;
+  width: 62%;
+  height: 62%;
+  background: radial-gradient(circle at 50% 20%, rgba(130, 6, 20, .35), rgba(18, 1, 3, .85));
+  border: 1px solid rgba(197, 23, 35, .18);
+  border-radius: 50%;
   pointer-events: none;
 }
 .blogs-hero-inner {
@@ -520,43 +529,41 @@ html.dark .card-3d:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #edf2f5;
-  color: #f8481c !important;
+  background: rgba(18, 1, 3, .72);
+  color: #F5F1F1 !important;
+  border: 1px solid rgba(197, 23, 35, .55);
   border-radius: 999px;
   padding: 7px 16px;
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 0.88rem;
-  letter-spacing: 0.03em;
   text-decoration: none;
-  box-shadow: 0 10px 20px -8px rgba(130, 24, 0, 0.35), inset 0 2px 3px #ffffff;
-  transition: transform 0.2s ease;
+  box-shadow: 0 10px 20px -8px rgba(18, 1, 3, 0.55);
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 .blogs-back-pill:hover {
   transform: translateY(-2px);
+  background: rgba(197, 23, 35, .24);
 }
 
-/* 3D Tilt Card Grid for /blogs/ #post-feed */
+/* Card Grid for /blogs/ #post-feed */
 #post-feed {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 22px;
-  perspective: 1100px;
   border: 0 !important;
 }
 #post-feed > li {
   background: #ffffff;
   border-radius: 26px;
-  padding: 28px !important;
+  padding: 24px !important;
   border: 1px solid rgba(27, 25, 24, 0.06) !important;
   box-shadow: 0 28px 60px -28px rgba(27, 25, 24, 0.22);
-  transform-style: preserve-3d;
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 #post-feed > li:hover {
-  border-color: rgba(248, 72, 28, 0.38) !important;
-}
-#post-feed > li > article {
-  transform: translateZ(24px);
+  transform: translateY(-3px);
+  border-color: rgba(197, 23, 35, 0.42) !important;
 }
 html.dark #post-feed > li {
   background: #221d18;
@@ -585,23 +592,28 @@ main > article > header h1 {
   letter-spacing: 0.01em;
 }
 main > a[href="/"],
-main > nav[aria-label="Post navigation"] a[href="/"] {
+main > a[href="/blogs/"],
+main > nav[aria-label="Post navigation"] a[href="/"],
+main > nav[aria-label="Post navigation"] a[href="/blogs/"] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #edf2f5;
-  color: #f8481c !important;
+  background: #F5F1F1;
+  color: #C51723 !important;
+  border: 1px solid rgba(197, 23, 35, 0.22);
   border-radius: 999px;
   padding: 8px 18px;
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 0.9rem;
-  letter-spacing: 0.03em;
   text-decoration: none;
-  box-shadow: 0 10px 20px -10px rgba(27, 25, 24, 0.25), inset 0 2px 3px #ffffff;
+  box-shadow: 0 10px 20px -10px rgba(18, 1, 3, 0.25);
   transition: transform 0.2s ease;
 }
 main > a[href="/"]:hover,
-main > nav[aria-label="Post navigation"] a[href="/"]:hover {
+main > a[href="/blogs/"]:hover,
+main > nav[aria-label="Post navigation"] a[href="/"]:hover,
+main > nav[aria-label="Post navigation"] a[href="/blogs/"]:hover {
   transform: translateY(-2px);
 }
 .prose figure img {
