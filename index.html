@@ -1391,7 +1391,7 @@
 
       const topCard = createCardWithIcon(topCardMat, 'arrow', 0.78, { x: 0.0, z: 0.0 }, 50, 0.27);
       const midCard = createCardWithIcon(midCardMat, 'search', 0.0, { x: -0.42, z: 0.42 }, 25, 0.24);
-      const botCard = createCardWithIcon(botCardMat, 'users', -0.78, { x: -0.52, z: 0.52 }, 50, 0.18);
+      const botCard = createCardWithIcon(botCardMat, 'users', -0.78, { x: -0.64, z: 0.64 }, 50, 0.20);
       stackGroup.add(topCard, midCard, botCard);
 
       const cardsData = [
@@ -1425,8 +1425,10 @@
       const resize = () => {
         const w = container.clientWidth, h = container.clientHeight;
         if (!w || !h) return;
-        camera.aspect = w / h;
-        camera.fov = w / h < 1 ? 46 : 38;
+        const aspect = w / h;
+        const needHalfH = Math.max(2.55, 3.65 / aspect);
+        camera.aspect = aspect;
+        camera.fov = Math.min(62, 2 * Math.atan(needHalfH / 7.5) * (180 / Math.PI));
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
