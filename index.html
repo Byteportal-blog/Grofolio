@@ -80,39 +80,33 @@
   }
   </script>
 
-  <meta name="theme-color" content="#f8481c">
+  <meta name="theme-color" content="#46010C">
   <meta name="google-site-verification" content="vFDwFq_qdr92sgUyLYGcNxoMmtQ-EAQUm4gJ0JtoRnI" />
   <link rel="icon" href="/assets/favicon-32x32.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/grofolio-icon-192.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;600&display=swap"
+    rel="stylesheet">
   <style>
     :root {
-      --orange: #f8481c;
-      --orange-deep: #dc350e;
+      --orange: #C51723;
+      --orange-deep: #820614;
+      --burgundy: #46010C;
+      --near-black: #120103;
+      --smoky: #493134;
+      --soft-white: #F5F1F1;
       --bg: #f6f5f1;
       --surf: #ffffff;
       --ink: #1b1918;
       --mute: #5d5852;
-      --pill: #edf2f5;
-      --sh: 0 28px 60px -28px rgba(27, 25, 24, .22);
-      --pill-sh: 0 12px 24px -8px rgba(130, 24, 0, .42), inset 0 2px 4px #ffffff, inset 0 -3px 6px rgba(180, 194, 205, .7);
+      --pill: #F5F1F1;
+      --sh: 0 28px 60px -28px rgba(18, 1, 3, .28);
+      --pill-sh: 0 12px 24px -8px rgba(18, 1, 3, .65), inset 0 2px 4px #ffffff, inset 0 -3px 6px rgba(180, 172, 173, .55);
       color-scheme: light;
     }
-    *{box-sizing:border-box;margin:0}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body,p,nav,button,input,select,textarea{font-family:"Manrope",sans-serif;font-weight:400}
-    body{background:var(--bg);color:var(--ink);font:16px/1.65 "Manrope",sans-serif;overflow-x:hidden}
-    h1,h2,h3,.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.08;text-transform:none}
-    h1{font-size:clamp(2.6rem,5.4vw,4.4rem);color:#fff}
-    h2{font-size:clamp(2rem,4.2vw,3.3rem);max-width:16ch;margin-bottom:34px;color:var(--ink)}
-    h3{font-size:1.3rem;margin-bottom:8px}
-    a{color:inherit}
-    p{color:var(--mute);max-width:58ch}
-    .w,section,footer{width:min(1160px,92%);margin:auto}
-    section{padding:84px 0}
 
     * {
       box-sizing: border-box;
@@ -124,41 +118,50 @@
       scroll-padding-top: 90px
     }
 
+    body,
+    p,
+    nav,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: "Manrope", system-ui, sans-serif;
+      font-weight: 400
+    }
+
     body {
       background: var(--bg);
       color: var(--ink);
-      font: 16px/1.65 "Plus Jakarta Sans", system-ui, sans-serif;
+      font: 16px/1.65 "Manrope", system-ui, sans-serif;
       overflow-x: hidden
     }
 
     h1,
     h2,
-    .disp {
-      font-family: "Anton", Impact, sans-serif;
-      font-weight: 400;
-      letter-spacing: .01em;
-      line-height: .96;
+    h3,
+    .logo {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.08;
       text-transform: none
     }
 
     h1 {
-      font-size: clamp(3.2rem, 8vw, 6.4rem);
-      color: #fff
+      font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+      color: var(--soft-white)
     }
 
     h2 {
-      font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+      font-size: clamp(2rem, 4.2vw, 3.3rem);
       max-width: 16ch;
       margin-bottom: 34px;
       color: var(--ink)
     }
 
     h3 {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      letter-spacing: -.02em
+      font-size: 1.3rem;
+      margin-bottom: 8px
     }
 
     a {
@@ -181,26 +184,28 @@
       padding: 84px 0
     }
 
-    /* Full-bleed vibrant vermilion hero band */
+    /* Full-bleed Obsidian-Black to Crimson Red hero band */
     .hero-band {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(155deg, #ff5629 0%, var(--orange) 52%, var(--orange-deep) 100%);
-      color: #fff;
-      padding: calc(env(safe-area-inset-top, 0px) + 18px) 0 76px;
+      background:
+        radial-gradient(circle at 76% 52%, rgba(197, 23, 35, .92) 0%, rgba(130, 6, 20, .72) 28%, rgba(70, 1, 12, .55) 52%, rgba(18, 1, 3, .98) 82%),
+        #0c0204;
+      color: var(--soft-white);
+      padding: calc(env(safe-area-inset-top, 0px) + 18px) 0 64px;
     }
 
-    /* Subtle tilted geometric plane matching reference */
+    /* Subtle curved dark glass plane at bottom-left */
     .hero-band::before {
       content: "";
       position: absolute;
-      left: -6%;
-      bottom: -14%;
+      left: -8%;
+      bottom: -34%;
       width: 62%;
-      height: 74%;
-      background: rgba(255, 255, 255, .075);
-      transform: rotate(-7deg);
-      border-radius: 18px;
+      height: 62%;
+      background: radial-gradient(circle at 50% 20%, rgba(130, 6, 20, .35), rgba(18, 1, 3, .85));
+      border: 1px solid rgba(197, 23, 35, .18);
+      border-radius: 50%;
       pointer-events: none;
     }
 
@@ -213,9 +218,10 @@
       gap: 16px;
       padding: 10px 14px 10px 22px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, .14);
-      border: 1px solid rgba(255, 255, 255, .22);
-      backdrop-filter: blur(14px);
+      background: rgba(18, 1, 3, .72);
+      border: 1px solid rgba(245, 241, 241, .14);
+      box-shadow: 0 18px 40px -18px #120103;
+      backdrop-filter: blur(16px);
     }
 
     .logo-pill {
@@ -252,12 +258,55 @@
       border-color: #fff
     }
 
-    .menu-toggle{display:none;place-items:center;width:38px;height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;flex-shrink:0}
-    .mobile-menu{display:none;position:relative;z-index:8;width:min(1160px,92%);margin:10px auto 0;padding:14px 18px;border-radius:22px;background:rgba(27,25,24,.92);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);flex-direction:column;gap:10px}
-    .mobile-menu.open{display:flex}
-    .mobile-menu a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.1)}
-    .mobile-menu a:last-child{border-bottom:0}
-    .hero>div{min-width:0}
+    .menu-toggle {
+      display: none;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      cursor: pointer;
+      flex-shrink: 0
+    }
+
+    .mobile-menu {
+      display: none;
+      position: relative;
+      z-index: 8;
+      width: min(1160px, 92%);
+      margin: 10px auto 0;
+      padding: 14px 18px;
+      border-radius: 22px;
+      background: rgba(27, 25, 24, .92);
+      border: 1px solid rgba(255, 255, 255, .18);
+      backdrop-filter: blur(14px);
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .mobile-menu.open {
+      display: flex
+    }
+
+    .mobile-menu a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .95rem;
+      padding: 6px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, .1)
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: 0
+    }
+
+    .hero>div {
+      min-width: 0
+    }
+
     nav div {
       display: flex;
       gap: 18px;
@@ -276,51 +325,92 @@
       opacity: 1
     }
 
-    /* Tactile 3D embossed pill CTA from reference */
-    .pill-btn{
-      display:inline-flex;align-items:center;justify-content:center;gap:8px;
-      background:var(--pill);
-      color:var(--orange)!important;
-      border:0;border-radius:999px;
-      padding:14px 32px;
-      font:600 .95rem "Manrope",sans-serif;
-      letter-spacing:0;
-      text-decoration:none;cursor:pointer;
-      box-shadow:var(--pill-sh);
-      transition:transform .22s ease, box-shadow .22s ease;
+    .hero-accent {
+      color: #ff442b
+    }
+
+    /* Glowing Soft White pill CTA */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #F5F1F1;
+      color: #120103 !important;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 30px;
+      font: 600 .95rem "Manrope", sans-serif;
+      letter-spacing: 0;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(197, 23, 35, .52), 0 10px 22px -8px #120103;
+      transition: transform .22s ease, box-shadow .22s ease;
     }
 
     .pill-btn:hover {
-      transform: translateY(-3px)
-    }
-    .ghost-btn{
-      display:inline-flex;align-items:center;gap:8px;
-      background:transparent;color:#fff!important;
-      border:1.5px solid rgba(255,255,255,.55);
-      border-radius:999px;padding:13px 26px;
-      font:600 .95rem "Manrope",sans-serif;
-      text-decoration:none;transition:background .2s,border-color .2s;
+      transform: translateY(-3px);
+      box-shadow: 0 0 34px rgba(197, 23, 35, .72), 0 14px 26px -8px #120103;
     }
 
     .ghost-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: transparent;
-      color: #fff !important;
-      border: 1.5px solid rgba(255, 255, 255, .55);
+      background: rgba(18, 1, 3, .65);
+      color: #F5F1F1 !important;
+      border: 1.5px solid rgba(197, 23, 35, .58);
       border-radius: 999px;
       padding: 13px 26px;
-      font: 600 .95rem "Plus Jakarta Sans", sans-serif;
+      font: 600 .95rem "Manrope", sans-serif;
       text-decoration: none;
       transition: background .2s, border-color .2s;
     }
 
-    #stage{height:430px;cursor:grab;touch-action:pan-y}#stage canvas{display:block}
-    .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
-    .tabs button{font:600 .88rem "Manrope",sans-serif;color:rgba(255,255,255,.78);background:transparent;border:0;border-top:3px solid rgba(255,255,255,.25);padding:10px 2px;text-align:left;cursor:pointer}
-    .tabs button[aria-pressed=true]{border-color:#fff;color:#fff}
-    #info{min-height:3.2em;font-size:.92rem;color:rgba(255,255,255,.88)}
+    .ghost-btn:hover {
+      background: rgba(197, 23, 35, .18);
+      border-color: #C51723;
+    }
+
+    #stage {
+      position: relative;
+      height: 430px;
+      cursor: grab;
+      touch-action: pan-y
+    }
+
+    #stage canvas {
+      display: block
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px
+    }
+
+    .tabs button {
+      font: 600 .88rem "Manrope", sans-serif;
+      color: rgba(255, 255, 255, .78);
+      background: transparent;
+      border: 0;
+      border-top: 3px solid rgba(255, 255, 255, .25);
+      padding: 10px 2px;
+      text-align: left;
+      cursor: pointer
+    }
+
+    .tabs button[aria-pressed=true] {
+      border-color: #fff;
+      color: #fff
+    }
+
+    #info {
+      min-height: 3.2em;
+      font-size: .92rem;
+      color: rgba(255, 255, 255, .88)
+    }
 
     .hero {
       position: relative;
@@ -349,11 +439,49 @@
       color: rgba(255, 255, 255, .94)
     }
 
-    ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end}
-    ol li{background:var(--surf);border-radius:20px 20px 10px 10px;padding:20px;box-shadow:0 9px 0 var(--orange),var(--sh);min-height:200px}
-    ol li:nth-child(2){min-height:230px}ol li:nth-child(3){min-height:260px}ol li:nth-child(4){min-height:290px}ol li:nth-child(5){min-height:320px}
-    ol b{display:block;font:700 2.4rem "Bricolage Grotesque",sans-serif;color:var(--orange);margin-bottom:6px}
-    ol p{font-size:.92rem}
+    ol {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      align-items: end
+    }
+
+    ol li {
+      background: var(--surf);
+      border-radius: 20px 20px 10px 10px;
+      padding: 20px;
+      box-shadow: 0 9px 0 var(--orange), var(--sh);
+      min-height: 200px
+    }
+
+    ol li:nth-child(2) {
+      min-height: 230px
+    }
+
+    ol li:nth-child(3) {
+      min-height: 260px
+    }
+
+    ol li:nth-child(4) {
+      min-height: 290px
+    }
+
+    ol li:nth-child(5) {
+      min-height: 320px
+    }
+
+    ol b {
+      display: block;
+      font: 700 2.4rem "Bricolage Grotesque", sans-serif;
+      color: var(--orange);
+      margin-bottom: 6px
+    }
+
+    ol p {
+      font-size: .92rem
+    }
 
     .hero-sub {
       color: rgba(255, 255, 255, .9);
@@ -370,6 +498,7 @@
     }
 
     #stage {
+      position: relative;
       height: 430px;
       cursor: grab;
       touch-action: pan-y
@@ -748,10 +877,12 @@
               d="M19.06 2H4.94A2.94 2.94 0 0 0 2 4.94v14.12A2.94 2.94 0 0 0 4.94 22h14.12A2.94 2.94 0 0 0 22 19.06V4.94A2.94 2.94 0 0 0 19.06 2zM15.5 10.5c0 .83-.67 1.5-1.5 1.5H8.5V7h5.5c.83 0 1.5.67 1.5 1.5v2zm0 5c0 .83-.67 1.5-1.5 1.5H8.5v-3.5H14c.83 0 1.5.67 1.5 1.5v.5z" />
           </svg>
         </a>
-        <a class="pill-btn" href="/#contact" style="padding:9px 20px;font-size:.9rem">Start a Project</a>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
+        <a class="pill-btn" href="/#contact" style="padding:9px 20px;font-size:.9rem">Start a Project &rarr;</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
       </div>
@@ -768,11 +899,11 @@
 
     <header class="w hero" id="top">
       <div>
-        <h1>Turn your digital presence into business growth.</h1>
+        <h1>Turn your digital presence into <span class="hero-accent">business growth.</span></h1>
         <p class="hero-sub">We help businesses grow through strategic digital marketing, SEO, creative content and
           data-driven solutions.</p>
         <div class="row">
-          <a class="pill-btn" href="#services">Discover Now</a>
+          <a class="pill-btn" href="#services">Discover Now &rarr;</a>
           <a class="ghost-btn" href="/blogs/">Explore Insights &rarr;</a>
         </div>
       </div>
@@ -965,7 +1096,6 @@
     <a href="https://grofolio.blogspot.com/" target="_blank" rel="noopener noreferrer">Blogger</a>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     (function () {
       const btn = document.getElementById('menu-toggle');
@@ -1010,99 +1140,310 @@
       'Search and AI discovery through technical SEO and organic content.',
       'Measurable outcomes: qualified enquiries and brand trust.'
     ];
-    let active = 0;
+    window.__heroActiveTab = 0;
     tabs.forEach((b, i) => b.onclick = () => {
-      active = i;
+      window.__heroActiveTab = i;
       tabs.forEach((t, j) => t.setAttribute('aria-pressed', i == j));
       document.getElementById('info').textContent = txt[i];
     });
+  </script>
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+    function createRoundedRectShape(width, height, radius) {
+      const shape = new THREE.Shape();
+      const x = -width / 2, y = -height / 2;
+      const r = Math.min(radius, width / 2, height / 2);
+      shape.moveTo(x + r, y);
+      shape.lineTo(x + width - r, y);
+      shape.quadraticCurveTo(x + width, y, x + width, y + r);
+      shape.lineTo(x + width, y + height - r);
+      shape.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+      shape.lineTo(x + r, y + height);
+      shape.quadraticCurveTo(x, y + height, x, y + height - r);
+      shape.lineTo(x, y + r);
+      shape.quadraticCurveTo(x, y, x + r, y);
+      return shape;
+    }
+
+    class EllipticalOrbitCurve extends THREE.Curve {
+      constructor(radiusX, radiusZ) {
+        super();
+        this.radiusX = radiusX;
+        this.radiusZ = radiusZ;
+      }
+      getPoint(t, optionalTarget = new THREE.Vector3()) {
+        const angle = t * Math.PI * 2;
+        return optionalTarget.set(Math.cos(angle) * this.radiusX, 0, Math.sin(angle) * this.radiusZ);
+      }
+    }
+
+    function createGrowthIcon3D() {
+      const group = new THREE.Group();
+      const whiteMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.28, roughness: 0.22, metalness: 0.05
+      });
+      const strokeRadius = 0.058;
+      const points = [
+        new THREE.Vector3(-0.62, 0, 0.32),
+        new THREE.Vector3(-0.16, 0, -0.14),
+        new THREE.Vector3(0.12, 0, 0.14),
+        new THREE.Vector3(0.58, 0, -0.32)
+      ];
+      const addSegment = (p1, p2) => {
+        const dir = new THREE.Vector3().subVectors(p2, p1);
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(strokeRadius, strokeRadius, dir.length(), 20), whiteMat);
+        cyl.position.copy(p1).add(p2).multiplyScalar(0.5);
+        cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+        group.add(cyl);
+      };
+      const jointGeo = new THREE.SphereGeometry(strokeRadius, 20, 20);
+      for (let i = 0; i < points.length; i++) {
+        const joint = new THREE.Mesh(jointGeo, whiteMat);
+        joint.position.copy(points[i]);
+        group.add(joint);
+        if (i < points.length - 1) addSegment(points[i], points[i + 1]);
+      }
+      const tip = points[points.length - 1];
+      const wing1 = new THREE.Vector3(tip.x - 0.30, 0, tip.z);
+      const wing2 = new THREE.Vector3(tip.x, 0, tip.z + 0.30);
+      addSegment(tip, wing1);
+      addSegment(tip, wing2);
+      const cap1 = new THREE.Mesh(jointGeo, whiteMat); cap1.position.copy(wing1);
+      const cap2 = new THREE.Mesh(jointGeo, whiteMat); cap2.position.copy(wing2);
+      group.add(cap1, cap2);
+      group.scale.set(1.0, 0.55, 1.0);
+      return group;
+    }
+
+    function createSearchIcon3D() {
+      const group = new THREE.Group();
+      const blackMat = new THREE.MeshStandardMaterial({ color: 0x121010, roughness: 0.42, metalness: 0.1 });
+      const ringRadius = 0.25, tubeRadius = 0.052;
+      const ringGeo = new THREE.TorusGeometry(ringRadius, tubeRadius, 20, 48);
+      ringGeo.rotateX(Math.PI / 2);
+      group.add(new THREE.Mesh(ringGeo, blackMat));
+      const angle = Math.PI / 4;
+      const start = new THREE.Vector3(Math.cos(angle) * (ringRadius + 0.01), 0, Math.sin(angle) * (ringRadius + 0.01));
+      const end = new THREE.Vector3(Math.cos(angle) * (ringRadius + 0.34), 0, Math.sin(angle) * (ringRadius + 0.34));
+      const dir = new THREE.Vector3().subVectors(end, start);
+      const handle = new THREE.Mesh(new THREE.CylinderGeometry(tubeRadius, tubeRadius, dir.length(), 20), blackMat);
+      handle.position.copy(start).add(end).multiplyScalar(0.5);
+      handle.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(tubeRadius, 20, 20), blackMat);
+      cap.position.copy(end);
+      group.add(handle, cap);
+      group.scale.set(1.0, 0.55, 1.0);
+      return group;
+    }
+
+    function createPeopleIcon3D() {
+      const group = new THREE.Group();
+      const centerWhiteMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.28, roughness: 0.22, metalness: 0.05
+      });
+      const sideWhiteMat = new THREE.MeshStandardMaterial({
+        color: 0xf7eaea, emissive: 0xffffff, emissiveIntensity: 0.2, roughness: 0.25, metalness: 0.05
+      });
+      const extrudeSettings = {
+        depth: 0.045, bevelEnabled: true, bevelSegments: 4, steps: 1, bevelSize: 0.014, bevelThickness: 0.014, curveSegments: 28
+      };
+      const addPerson = (offsetX, offsetZ, scale, material) => {
+        const person = new THREE.Group();
+        const headShape = new THREE.Shape();
+        headShape.absarc(0, 0.16 * scale, 0.105 * scale, 0, Math.PI * 2, false);
+        const headGeo = new THREE.ExtrudeGeometry(headShape, extrudeSettings);
+        headGeo.rotateX(-Math.PI / 2);
+        person.add(new THREE.Mesh(headGeo, material));
+
+        const bodyShape = new THREE.Shape();
+        const w = 0.21 * scale, h = 0.145 * scale, baseY = -0.145 * scale;
+        bodyShape.moveTo(-w, baseY);
+        bodyShape.lineTo(w, baseY);
+        bodyShape.absarc(0, baseY, w, 0, Math.PI, false);
+        bodyShape.closePath();
+        const bodyGeo = new THREE.ExtrudeGeometry(bodyShape, extrudeSettings);
+        bodyGeo.rotateX(-Math.PI / 2);
+        bodyGeo.scale(1.0, 1.0, h / w);
+        person.add(new THREE.Mesh(bodyGeo, material));
+        person.position.set(offsetX, 0, offsetZ);
+        group.add(person);
+      };
+      addPerson(-0.29, -0.02, 0.78, sideWhiteMat);
+      addPerson(0.29, -0.02, 0.78, sideWhiteMat);
+      addPerson(0, 0.04, 1.02, centerWhiteMat);
+      group.rotation.y = -Math.PI / 4;
+      return group;
+    }
+
+    function createDropShadowTexture() {
+      const size = 512;
+      const canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createRadialGradient(size / 2, size / 2, 20, size / 2, size / 2, size / 2);
+      grad.addColorStop(0, 'rgba(10, 0, 2, 0.72)');
+      grad.addColorStop(0.45, 'rgba(15, 0, 2, 0.35)');
+      grad.addColorStop(1, 'rgba(15, 0, 2, 0.0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.needsUpdate = true;
+      return texture;
+    }
 
     try {
-      const el = document.getElementById('stage');
-      const R = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      R.setPixelRatio(Math.min(devicePixelRatio, 2));
-      R.shadowMap.enabled = true;
-      el.appendChild(R.domElement);
+      const container = document.getElementById('stage');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 2.15, 7.2);
+      camera.lookAt(0, -0.08, 0);
 
-      const S = new THREE.Scene();
-      const C = new THREE.PerspectiveCamera(32, 1, .1, 100);
-      C.position.set(0, 5.2, 13);
-      C.lookAt(0, .2, 0);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      container.appendChild(renderer.domElement);
 
-      S.add(new THREE.HemisphereLight(0xffffff, 0x3b1a10, .85));
-      const L = new THREE.DirectionalLight(0xffffff, .85);
-      L.position.set(4, 9, 6);
-      L.castShadow = true;
-      S.add(L);
+      scene.add(new THREE.HemisphereLight(0xfff5f5, 0x3a0508, 0.95));
+      const keyLight = new THREE.DirectionalLight(0xfff4eb, 2.5);
+      keyLight.position.set(-4.5, 7.5, 5.5);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0xdce8ff, 1.4);
+      rimLight.position.set(5.5, 4.5, -4.5);
+      scene.add(rimLight);
+      const fillLight = new THREE.PointLight(0xffffff, 4.5, 16, 1.4);
+      fillLight.position.set(3.5, 3.0, 4.5);
+      scene.add(fillLight);
+      const redBounceLight = new THREE.PointLight(0xff1a1a, 5.5, 12, 1.5);
+      redBounceLight.position.set(0.2, -1.85, 0.6);
+      scene.add(redBounceLight);
+      const backRedLight = new THREE.PointLight(0xcc1118, 3.2, 10, 1.6);
+      backRedLight.position.set(-1.5, 0.4, -2.5);
+      scene.add(backRedLight);
 
-      const G = new THREE.Group();
-      S.add(G);
+      const rootGroup = new THREE.Group();
+      scene.add(rootGroup);
 
-      const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .28, metalness: .18 });
-      const slab = (s, c) => {
-        const h = s / 2 - .35;
-        const p = new THREE.Shape();
-        p.absarc(h, h, .35, 0, Math.PI / 2);
-        p.absarc(-h, h, .35, Math.PI / 2, Math.PI);
-        p.absarc(-h, -h, .35, Math.PI, Math.PI * 1.5);
-        p.absarc(h, -h, .35, Math.PI * 1.5, Math.PI * 2);
-        const g = new THREE.ExtrudeGeometry(p, { depth: .45, bevelEnabled: true, bevelSize: .07, bevelThickness: .07, bevelSegments: 4 });
-        g.rotateX(-Math.PI / 2);
-        const m = new THREE.Mesh(g, mat(c));
-        m.castShadow = m.receiveShadow = true;
-        G.add(m);
-        return m;
-      };
+      const stackGroup = new THREE.Group();
+      stackGroup.rotation.y = Math.PI / 4;
+      rootGroup.add(stackGroup);
 
-      const slabs = [slab(4.4, 0x1b1918), slab(3.4, 0xedf2f5), slab(2.4, 0xffd166)];
-      const pts = [];
-      for (let i = 0; i <= 80; i++) {
-        const t = i / 80, a = t * Math.PI * 3, r = 3.2 - t * 2.4;
-        pts.push(new THREE.Vector3(Math.cos(a) * r, -1.6 + t * 4.6, Math.sin(a) * r));
-      }
-      const curve = new THREE.CatmullRomCurve3(pts);
-      G.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 200, .035, 8), mat(0xffffff)));
-      const dots = [0, 1, 2, 3, 4].map(() => {
-        const m = new THREE.Mesh(new THREE.SphereGeometry(.13, 20, 20), mat(0xffd166));
-        G.add(m);
-        return m;
+      const cardGeometry = new THREE.ExtrudeGeometry(createRoundedRectShape(2.95, 2.15, 0.32), {
+        depth: 0.13, bevelEnabled: true, bevelSegments: 8, steps: 1, bevelSize: 0.045, bevelThickness: 0.04, curveSegments: 24
       });
+      cardGeometry.center();
+      cardGeometry.rotateX(-Math.PI / 2);
+      const halfCardHeight = (0.13 + 0.04 * 2) / 2;
 
-      const size = () => {
-        const w = el.clientWidth, h = el.clientHeight;
-        R.setSize(w, h);
-        C.aspect = w / h;
-        C.fov = w / h < 1 ? 40 : 32;
-        C.updateProjectionMatrix();
+      const topCardMat = new THREE.MeshPhysicalMaterial({ color: 0x1c1818, roughness: 0.34, metalness: 0.14, clearcoat: 0.38, clearcoatRoughness: 0.24 });
+      const midCardMat = new THREE.MeshPhysicalMaterial({ color: 0xf5f2f2, roughness: 0.28, metalness: 0.04, clearcoat: 0.42, clearcoatRoughness: 0.18 });
+      const botCardMat = new THREE.MeshPhysicalMaterial({ color: 0xe31b23, roughness: 0.22, metalness: 0.1, clearcoat: 0.85, clearcoatRoughness: 0.12 });
+
+      function createCardWithIcon(material, iconType, baseY, iconOffset, tiltDeg, yLift) {
+        const cardGroup = new THREE.Group();
+        cardGroup.position.y = baseY;
+        cardGroup.add(new THREE.Mesh(cardGeometry, material));
+        const iconMesh = iconType === 'arrow' ? createGrowthIcon3D() : iconType === 'search' ? createSearchIcon3D() : createPeopleIcon3D();
+        if (iconType === 'users') iconMesh.rotation.y = 0;
+        if (iconType === 'search') iconMesh.scale.multiplyScalar(1.22);
+        iconMesh.rotation.x = tiltDeg * (Math.PI / 180);
+        const holder = new THREE.Group();
+        holder.rotation.y = -Math.PI / 4;
+        holder.position.set(iconOffset.x, halfCardHeight + yLift, iconOffset.z);
+        holder.add(iconMesh);
+        cardGroup.add(holder);
+        return cardGroup;
+      }
+
+      const topCard = createCardWithIcon(topCardMat, 'arrow', 0.78, { x: 0.0, z: 0.0 }, 50, 0.27);
+      const midCard = createCardWithIcon(midCardMat, 'search', 0.0, { x: -0.42, z: 0.42 }, 25, 0.24);
+      const botCard = createCardWithIcon(botCardMat, 'users', -0.78, { x: -0.52, z: 0.52 }, 50, 0.18);
+      stackGroup.add(topCard, midCard, botCard);
+
+      const cardsData = [
+        { mesh: topCard, baseOffset: 0.78, phase: 0.0 },
+        { mesh: midCard, baseOffset: 0.0, phase: 1.15 },
+        { mesh: botCard, baseOffset: -0.78, phase: 2.3 }
+      ];
+
+      const shadowGeo = new THREE.PlaneGeometry(4.6, 3.6);
+      shadowGeo.rotateX(-Math.PI / 2);
+      const shadowMat = new THREE.MeshBasicMaterial({ map: createDropShadowTexture(), transparent: true, depthWrite: false, opacity: 0.85 });
+      const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
+      shadowPlane.position.y = -1.5;
+      stackGroup.add(shadowPlane);
+
+      const orbitGroup = new THREE.Group();
+      orbitGroup.position.y = -0.25;
+      orbitGroup.rotation.set(0.34, -0.24, 0.28);
+      rootGroup.add(orbitGroup);
+
+      const orbitCurve = new EllipticalOrbitCurve(3.15, 1.85);
+      const ringMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe4e4, emissiveIntensity: 0.45, roughness: 0.2, metalness: 0.25 });
+      orbitGroup.add(new THREE.Mesh(new THREE.TubeGeometry(orbitCurve, 180, 0.026, 16, true), ringMat));
+
+      const sphereGeo = new THREE.SphereGeometry(0.23, 48, 48);
+      const sphereMat = new THREE.MeshPhysicalMaterial({ color: 0xd60a0a, metalness: 0.25, roughness: 0.12, clearcoat: 1.0, clearcoatRoughness: 0.05 });
+      const sphere1 = new THREE.Mesh(sphereGeo, sphereMat);
+      const sphere2 = new THREE.Mesh(sphereGeo, sphereMat);
+      orbitGroup.add(sphere1, sphere2);
+
+      const resize = () => {
+        const w = container.clientWidth, h = container.clientHeight;
+        if (!w || !h) return;
+        camera.aspect = w / h;
+        camera.fov = w / h < 1 ? 46 : 38;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       };
-      new ResizeObserver(size).observe(el);
-      size();
+      new ResizeObserver(resize).observe(container);
+      resize();
 
-      let spin = .6, drag = null, tx = 0;
-      el.onpointerdown = e => { drag = e.clientX; el.setPointerCapture(e.pointerId); };
-      el.onpointerup = el.onpointercancel = () => drag = null;
-      el.onpointermove = e => {
-        if (drag !== null) { spin += (e.clientX - drag) * .01; drag = e.clientX; }
-        tx = (e.offsetY / el.clientHeight - .5) * .2;
+      let spinOffset = 0, drag = null, tx = 0, currentSpread = 1.0, simTime = 0, lastTime = performance.now();
+      container.onpointerdown = e => { drag = e.clientX; container.setPointerCapture(e.pointerId); };
+      container.onpointerup = container.onpointercancel = () => drag = null;
+      container.onpointermove = e => {
+        if (drag !== null) { spinOffset += (e.clientX - drag) * 0.01; drag = e.clientX; }
+        tx = (e.offsetY / container.clientHeight - 0.5) * 0.16;
       };
 
-      const start = performance.now();
-      (function loop(now) {
-        const s = (now - start) / 1000;
-        const k = still ? 1 : Math.min(1, Math.max(0, s / 1.6));
-        const ease = 1 - Math.pow(1 - k, 3);
-        if (!still && drag === null) spin += .0025;
-        G.rotation.y = spin;
-        G.rotation.x += (tx - G.rotation.x) * .05;
-        slabs.forEach((m, i) => {
-          const y = -1.5 + i * 1.15 + (i == active ? .35 : 0) + (1 - ease) * (i + 1) * 2;
-          m.position.y += (y - m.position.y) * (still ? 1 : .09);
-          m.material.emissive.setHex(i == active ? 0x221610 : 0);
-        });
-        dots.forEach((d, i) => d.position.copy(curve.getPoint(((still ? 0 : s * .06) + i / 5) % 1)));
-        R.render(S, C);
-        requestAnimationFrame(loop);
-      })(start);
+      (function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min((now - lastTime) / 1000, 0.1);
+        lastTime = now;
+        if (!still) simTime += dt;
+        if (drag === null) spinOffset *= 0.96;
+
+        const targetSpread = window.__heroActiveTab > 0 ? 1.24 : 1.0;
+        currentSpread += (targetSpread - currentSpread) * Math.min(1, dt * 6.5);
+
+        rootGroup.rotation.y = spinOffset + (still ? 0 : Math.sin(simTime * 0.65) * 0.08);
+        rootGroup.rotation.x += (tx - rootGroup.rotation.x) * 0.06;
+
+        for (let i = 0; i < cardsData.length; i++) {
+          const c = cardsData[i];
+          const floatY = still ? 0 : Math.sin(simTime * 1.7 + c.phase) * 0.08;
+          const activeLift = i === window.__heroActiveTab ? 0.12 : 0;
+          c.mesh.position.y = c.baseOffset * currentSpread + floatY + activeLift;
+        }
+
+        const botOffset = still ? 0 : Math.sin(simTime * 1.7 + 2.3);
+        shadowPlane.position.y = -0.78 * currentSpread - 0.72;
+        const shadowScale = 1.0 - botOffset * 0.04;
+        shadowPlane.scale.set(shadowScale, 1, shadowScale);
+        shadowMat.opacity = 0.85 - botOffset * 0.08;
+
+        const t1 = ((still ? 0.08 : simTime * 0.12) + 0.08) % 1;
+        const t2 = (t1 + 0.5) % 1;
+        orbitCurve.getPointAt(t1, sphere1.position);
+        orbitCurve.getPointAt(t2, sphere2.position);
+
+        renderer.render(scene, camera);
+      })(lastTime);
     } catch (e) {
       document.getElementById('stage').style.display = 'none';
     }
