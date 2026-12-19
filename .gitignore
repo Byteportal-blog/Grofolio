@@ -11,5 +11,12 @@ desktop.ini
 # Browser test artifacts (Playwright screenshots and console logs)
 .playwright-mcp/
 
-# Secrets — a static site needs none, this is here so a stray one never lands in a commit
+# Secrets and local environment files
 .env
+.env.*
+.env*.local
+
+# Vercel CLI local state
+.vercel/
+.vercel
+.env*

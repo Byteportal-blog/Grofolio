@@ -1115,12 +1115,16 @@
       const form = e.target;
       const btn = form.querySelector('button[type="submit"]');
       const msg = document.getElementById('msg');
-      const endpoint = 'https://script.google.com/macros/s/AKfycbzy1A1yatReUf3BFinsu8YQjJ63FFZ719xE6VHl5r7ynx0teds-LQWN4lMUjMkW__eENA/exec';
       btn.disabled = true;
       btn.textContent = 'Sending...';
       msg.textContent = '';
       try {
-        await fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
+        const res = await fetch('/api/contact/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        if (!res.ok) throw new Error('Request failed');
         form.reset();
         msg.textContent = 'Thank you! Your consultation request has been received.';
       } catch (err) {
