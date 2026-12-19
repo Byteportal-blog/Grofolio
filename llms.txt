@@ -8,6 +8,7 @@
 - Standards: Real-world tested, fluff-free, conversion-focused, transparent trade-offs.
 
 ## Core Articles
+- [Coca-Cola Marketing Mix (7Ps): Product, Price, Place, Promotion & Beyond](https://www.grofolio.tech/blogs/coca-cola-marketing-mix-7ps/): Complete 7Ps breakdown of Coca-Cola's marketing mix—Product, Price, Place, Promotion, People, Process, and Physical Evidence—with real-world examples and small-business takeaways.
 - [Meta Marketing Strategy: How Meta Outmaneuvers Other Tech Giants](https://www.grofolio.tech/blogs/meta-marketing-strategy-over-tech-giants/): Strategic breakdown of how Meta competes against Google, Apple, TikTok, and closed AI vendors via AI discovery feeds, Advantage+ performance ads, WhatsApp Business commerce, open-source Llama, and hardware distribution.
 - [Top Global AI Marketing Strategies Winning Right Now](https://www.grofolio.tech/blogs/top-global-ai-marketing-strategies-winning-right-now/): Editorial breakdown of 7 high-impact AI marketing strategies—hyper-personalisation, predictive analytics, human-edited AI production, social listening, automated journeys, AI-optimised ads, and AI search visibility.
 - [Coca-Cola Marketing Strategy: 7 Brilliant Tactics Behind Its Global Success](https://www.grofolio.tech/blogs/coca-cola-marketing-strategy-7-brilliant-tactics/): Senior copywriter breakdown of 7 proven Coca-Cola marketing tactics spanning emotional storytelling, visual identity, Share a Coke personalisation, shareability, glocal relevance, distribution, and digital evolution.

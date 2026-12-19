@@ -24,6 +24,21 @@
       "statusCode": 301
     },
     {
+      "source": "/coca-cola-marketing-mix-7ps",
+      "destination": "/blogs/coca-cola-marketing-mix-7ps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/coca-cola-marketing-mix-7ps/",
+      "destination": "/blogs/coca-cola-marketing-mix-7ps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/coca-cola-marketing-mix-7ps/:path+",
+      "destination": "/blogs/coca-cola-marketing-mix-7ps/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/meta-marketing-strategy-over-tech-giants",
       "destination": "/blogs/meta-marketing-strategy-over-tech-giants/",
       "statusCode": 301
