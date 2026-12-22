@@ -33,6 +33,7 @@
       </a>
       <div class="grofolio-nav-actions">
         <div class="grofolio-nav-links">
+          <a href="/">Home</a>
           <a href="/about/">About</a>
           <a href="/services/">Services</a>
           <a href="/industries/">Industries</a>
@@ -46,12 +47,14 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.06 2H4.94A2.94 2.94 0 0 0 2 4.94v14.12A2.94 2.94 0 0 0 4.94 22h14.12A2.94 2.94 0 0 0 22 19.06V4.94A2.94 2.94 0 0 0 19.06 2zM15.5 10.5c0 .83-.67 1.5-1.5 1.5H8.5V7h5.5c.83 0 1.5.67 1.5 1.5v2zm0 5c0 .83-.67 1.5-1.5 1.5H8.5v-3.5H14c.83 0 1.5.67 1.5 1.5v.5z"/></svg>
         </a>
         <a href="/contact/" class="grofolio-pill-cta">Start a Project</a>
-        <button type="button" class="grofolio-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" onclick="var m=this.closest('header').querySelector('.grofolio-mobile-menu');var o=m.classList.toggle('open');this.setAttribute('aria-expanded',String(o));">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <button type="button" class="grofolio-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" onclick="var h=this.closest('header'),m=h.querySelector('.grofolio-mobile-menu'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',String(o));if(o&&!window.__gmBound){window.__gmBound=1;document.addEventListener('click',function(e){document.querySelectorAll('.grofolio-mobile-menu.open').forEach(function(el){var b=el.closest('header').querySelector('.grofolio-menu-toggle');if(!el.contains(e.target)&&!b.contains(e.target)){el.classList.remove('open');b.setAttribute('aria-expanded','false');}});});}">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
     </nav>
     <div class="grofolio-mobile-menu" aria-label="Mobile navigation">
+      <a href="/">Home</a>
       <a href="/about/">About</a>
       <a href="/services/">Services</a>
       <a href="/industries/">Industries</a>
@@ -76,7 +79,7 @@
         <h2 class="text-2xl font-bold mb-3">Reach Grofolio</h2>
         <p class="text-stone-600 mb-6">Whether you are launching a new apparel collection, rebuilding product-page SEO, or scaling Meta and Google campaigns, share your goals and we will map a practical next step.</p>
         <ul class="space-y-4 text-sm text-stone-700">
-          <li><strong>Email:</strong> <a href="mailto:hello@grofolio.tech" class="text-[#C51723] underline">hello@grofolio.tech</a></li>
+          <li><strong>Email:</strong> <a href="mailto:info@grofolio.tech" class="text-[#C51723] underline">info@grofolio.tech</a></li>
           <li><strong>Focus:</strong> D2C Fashion, Clothing Brands &amp; Online Apparel Stores</li>
           <li><strong>Core Services:</strong> <a href="/services/social-media-marketing/" class="underline">Social</a>, <a href="/services/seo/" class="underline">SEO</a>, <a href="/services/performance-marketing/" class="underline">Performance Ads</a>, <a href="/services/brand-strategy/" class="underline">Brand Strategy</a>, <a href="/services/content-marketing/" class="underline">Content</a>, <a href="/services/website-optimization/" class="underline">Website Optimization</a></li>
           <li><strong>Publications:</strong> <a href="https://medium.com/@grofolio" target="_blank" rel="noopener noreferrer" class="underline">Medium</a> · <a href="https://grofolio.blogspot.com/" target="_blank" rel="noopener noreferrer" class="underline">Blogger</a></li>
@@ -110,6 +113,20 @@
         </form>
       </div>
     </div>
+    <section class="grofolio-grid-3 mt-10">
+      <figure class="grofolio-card p-3">
+        <img src="/assets/images/2026/ai-marketing-team.jpg" alt="Discovery & strategy collaboration" class="w-full h-44 object-cover rounded-2xl">
+        <figcaption class="mt-2.5 text-sm font-semibold text-stone-700">1. Discovery &amp; Store Audit</figcaption>
+      </figure>
+      <figure class="grofolio-card p-3">
+        <img src="/assets/images/2026/ai-marketing-social.jpg" alt="Channel & creative planning" class="w-full h-44 object-cover rounded-2xl">
+        <figcaption class="mt-2.5 text-sm font-semibold text-stone-700">2. Channel &amp; Creative Roadmap</figcaption>
+      </figure>
+      <figure class="grofolio-card p-3">
+        <img src="/assets/images/2026/ai-marketing-analytics.jpg" alt="Execution and weekly optimization" class="w-full h-44 object-cover rounded-2xl">
+        <figcaption class="mt-2.5 text-sm font-semibold text-stone-700">3. Measurable Execution</figcaption>
+      </figure>
+    </section>
   </main>
 
   <footer class="grofolio-rich-footer">
@@ -152,7 +169,7 @@
       <div>
         <h3>Connect &amp; Legal</h3>
         <ul>
-          <li><a href="mailto:hello@grofolio.tech">hello@grofolio.tech</a></li>
+          <li><a href="mailto:info@grofolio.tech">info@grofolio.tech</a></li>
           <li><a href="https://medium.com/@grofolio" target="_blank" rel="noopener noreferrer">Medium</a></li>
           <li><a href="https://grofolio.blogspot.com/" target="_blank" rel="noopener noreferrer">Blogger</a></li>
           <li><a href="/privacy/">Privacy Policy</a></li>

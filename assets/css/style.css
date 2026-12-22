@@ -71,19 +71,24 @@ h4 {
   background:
     radial-gradient(circle at 76% 52%, rgba(197, 23, 35, .88) 0%, rgba(130, 6, 20, .72) 28%, rgba(70, 1, 12, .55) 52%, rgba(18, 1, 3, .98) 82%),
     #0c0204;
-  padding: calc(env(safe-area-inset-top, 0px) + 14px) 0 18px;
+  padding: calc(env(safe-area-inset-top, 0px) + 74px) 0 12px;
   border-bottom: 0 !important;
 }
 .grofolio-nav-pill {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
   width: min(1160px, 92%);
-  margin: auto;
+  z-index: 50;
+  margin: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 14px;
   padding: 10px 14px 10px 22px;
   border-radius: 999px;
-  background: rgba(18, 1, 3, 0.72);
+  background: rgba(18, 1, 3, 0.82);
   border: 1px solid rgba(245, 241, 241, 0.14);
   box-shadow: 0 18px 40px -18px #120103;
   backdrop-filter: blur(16px);
@@ -622,6 +627,13 @@ main > nav[aria-label="Post navigation"] a[href="/blogs/"]:hover {
 }
 
 /* Shared Mobile Menu for Subpages */
+.grofolio-menu-toggle .icon-close,
+.grofolio-menu-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+.grofolio-menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
 .grofolio-menu-toggle {
   display: none;
   place-items: center;
@@ -635,13 +647,19 @@ main > nav[aria-label="Post navigation"] a[href="/blogs/"]:hover {
 }
 .grofolio-mobile-menu {
   display: none;
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 74px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 49;
   width: min(1160px, 92%);
-  margin: 10px auto 0;
+  margin: 0;
   padding: 14px 18px;
   border-radius: 22px;
-  background: rgba(18, 1, 3, 0.94);
+  background: rgba(18, 1, 3, 0.95);
   border: 1px solid rgba(245, 241, 241, 0.16);
   box-shadow: 0 20px 44px -18px #120103;
+  backdrop-filter: blur(14px);
   flex-direction: column;
   gap: 8px;
 }
@@ -660,7 +678,14 @@ main > nav[aria-label="Post navigation"] a[href="/blogs/"]:hover {
   border-bottom: 0;
 }
 @media (max-width: 860px) {
-  .grofolio-menu-toggle {
+  .grofolio-menu-toggle .icon-close,
+.grofolio-menu-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+.grofolio-menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+.grofolio-menu-toggle {
     display: grid;
   }
 }
