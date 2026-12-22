@@ -835,6 +835,97 @@
       }
     }
 
+    .faq details {
+      background: var(--surf);
+      border-radius: 18px;
+      padding: 18px 22px;
+      border: 1px solid rgba(27, 25, 24, .08);
+      box-shadow: 0 12px 28px -24px rgba(18, 1, 3, .22);
+    }
+
+    .faq details+details {
+      margin-top: 12px
+    }
+
+    .faq summary {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.06rem;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq details p {
+      margin-top: 10px;
+      font-size: .95rem
+    }
+
+    .rich-footer {
+      background: #120103;
+      color: rgba(245, 241, 241, .82);
+      padding: 56px 0 32px;
+      margin-top: 40px;
+      border-top: 1px solid rgba(197, 23, 35, .25);
+    }
+
+    .rich-footer-grid {
+      width: min(1160px, 92%);
+      margin: auto;
+      display: grid;
+      gap: 32px;
+      grid-template-columns: 1.4fr repeat(4, minmax(150px, 1fr));
+    }
+
+    .rich-footer h3 {
+      color: #F5F1F1;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .rich-footer ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .rich-footer a {
+      color: rgba(245, 241, 241, .76);
+      text-decoration: none;
+      font-size: .9rem;
+    }
+
+    .rich-footer a:hover {
+      color: #F5F1F1;
+      text-decoration: underline;
+      text-decoration-color: #C51723;
+    }
+
+    .rich-footer-bottom {
+      width: min(1160px, 92%);
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(245, 241, 241, .12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: .85rem;
+      color: rgba(245, 241, 241, .65);
+    }
+
+    @media(max-width:920px) {
+      .rich-footer-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:560px) {
+      .rich-footer-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
     @media(prefers-reduced-motion:reduce) {
       html {
         scroll-behavior: auto
@@ -859,9 +950,10 @@
         <img src="/assets/grofolio-logo-web.png" alt="Grofolio" width="248" height="88">
       </a>
       <div>
-        <a href="/#services">Services</a>
-        <a href="/#approach">Approach</a>
-        <a href="/#work">Case studies</a>
+        <a href="/about/">About</a>
+        <a href="/services/">Services</a>
+        <a href="/industries/">Industries</a>
+        <a href="/portfolio/">Portfolio</a>
         <a href="/blogs/">Insights</a>
         <a class="icon-btn" href="https://medium.com/@grofolio" target="_blank" rel="noopener noreferrer"
           aria-label="Grofolio on Medium" title="Follow Grofolio on Medium">
@@ -877,7 +969,7 @@
               d="M19.06 2H4.94A2.94 2.94 0 0 0 2 4.94v14.12A2.94 2.94 0 0 0 4.94 22h14.12A2.94 2.94 0 0 0 22 19.06V4.94A2.94 2.94 0 0 0 19.06 2zM15.5 10.5c0 .83-.67 1.5-1.5 1.5H8.5V7h5.5c.83 0 1.5.67 1.5 1.5v2zm0 5c0 .83-.67 1.5-1.5 1.5H8.5v-3.5H14c.83 0 1.5.67 1.5 1.5v.5z" />
           </svg>
         </a>
-        <a class="pill-btn" href="/#contact" style="padding:9px 20px;font-size:.9rem">Start a Project &rarr;</a>
+        <a class="pill-btn" href="/contact/" style="padding:9px 20px;font-size:.9rem">Start a Project &rarr;</a>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu"
           aria-expanded="false" aria-controls="mobile-menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -889,22 +981,22 @@
     </nav>
 
     <div id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
-      <a href="/#services">Services</a>
-      <a href="/#approach">Approach</a>
-      <a href="/#work">Case studies</a>
+      <a href="/about/">About</a>
+      <a href="/services/">Services</a>
+      <a href="/industries/">Industries</a>
+      <a href="/portfolio/">Portfolio</a>
       <a href="/blogs/">Insights</a>
-      <a href="https://medium.com/@grofolio" target="_blank" rel="noopener noreferrer">Medium</a>
-      <a href="https://grofolio.blogspot.com/" target="_blank" rel="noopener noreferrer">Blogger</a>
+      <a href="/contact/">Contact</a>
     </div>
 
     <header class="w hero" id="top">
       <div>
+        <p style="font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,241,241,.78);margin-bottom:12px">D2C Fashion &amp; Clothing Marketing</p>
         <h1>Turn your digital presence into <span class="hero-accent">business growth.</span></h1>
-        <p class="hero-sub">We help businesses grow through strategic digital marketing, SEO, creative content and
-          data-driven solutions.</p>
+        <p class="hero-sub">Grofolio helps D2C fashion and clothing brands grow through brand strategy, social media, apparel SEO, performance marketing, and conversion-focused storefronts.</p>
         <div class="row">
-          <a class="pill-btn" href="#services">Discover Now &rarr;</a>
-          <a class="ghost-btn" href="/blogs/">Explore Insights &rarr;</a>
+          <a class="pill-btn" href="/services/">Explore Services &rarr;</a>
+          <a class="ghost-btn" href="/contact/">Start a Project &rarr;</a>
         </div>
       </div>
 
@@ -921,157 +1013,188 @@
   </div>
 
   <main>
-    <section id="services">
-      <h2>Focused Services Built for Real Growth</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="orb"></div>
-          <h3>SEO &amp; Organic Growth</h3>
-          <p>Improve search visibility and attract relevant visitors through technical SEO, search-intent architecture
-            and structured content.</p>
-        </article>
-        <article class="card">
-          <div class="orb"></div>
-          <h3>Social Media Marketing</h3>
-          <p>Build brand awareness and engagement with platform-native campaigns designed to earn attention and shares.
-          </p>
-        </article>
-        <article class="card">
-          <div class="orb"></div>
-          <h3>Video &amp; Content Creation</h3>
-          <p>Editorial content, copywriting and visual assets that communicate your brand clearly and build trust.</p>
-        </article>
-        <article class="card">
-          <div class="orb"></div>
-          <h3>Digital Marketing Strategy</h3>
-          <p>Practical roadmaps tied to business objectives, regional demand and acquisition efficiency.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="why">
+    <section id="about" class="why">
       <div>
-        <h2>Marketing Should Deliver More Than Visibility</h2>
-        <p>Traffic without commercial clarity wastes budget. We pair editorial depth with disciplined execution—never
-          empty promises or guaranteed-ranking gimmicks.</p>
+        <h2>About Grofolio</h2>
+        <p>Grofolio is a digital marketing company initially focused on helping D2C fashion labels, clothing brands, and online apparel stores build demand that lasts beyond seasonal discounts.</p>
+        <div class="row" style="margin-top:24px">
+          <a class="pill-btn" href="/about/">Our Story &amp; Approach &rarr;</a>
+        </div>
       </div>
       <ul>
         <li>
-          <h3>Strategy before execution</h3>
-          <p>Every campaign starts with positioning, audience intent and unit economics.</p>
+          <h3>Our Mission</h3>
+          <p>Give emerging and growing clothing brands the strategic clarity, search visibility, and creative performance systems needed for sustainable growth.</p>
         </li>
         <li>
-          <h3>Creativity backed by research</h3>
-          <p>Messaging grounded in real customer friction, search data and market gaps.</p>
+          <h3>What We Do</h3>
+          <p>We connect brand positioning, Reels &amp; content production, technical storefront SEO, paid acquisition, and CRO into one cohesive revenue engine.</p>
         </li>
         <li>
-          <h3>Results that mean something</h3>
-          <p>Focus on qualified enquiries, conversion paths and lasting brand equity.</p>
+          <h3>Built Around Apparel Reality</h3>
+          <p>Every plan accounts for drop cycles, garment margins, sizing trust, and repeat purchase behavior—never generic templates.</p>
         </li>
       </ul>
     </section>
 
+    <section id="services">
+      <h2>Services Built for D2C Fashion</h2>
+      <div class="grid">
+        <a class="card" href="/services/social-media-marketing/">
+          <div class="orb"></div>
+          <h3>Social Media Marketing</h3>
+          <p>Reels, lookbooks, creator briefs, and launch calendars designed to build organic brand demand.</p>
+        </a>
+        <a class="card" href="/services/seo/">
+          <div class="orb"></div>
+          <h3>Search Engine Optimization (SEO)</h3>
+          <p>Collection-page SEO, technical cleanup, Product schema, and AI search visibility for clothing stores.</p>
+        </a>
+        <a class="card" href="/services/performance-marketing/">
+          <div class="orb"></div>
+          <h3>Performance Marketing</h3>
+          <p>Meta Ads and Google Shopping campaigns driven by weekly creative testing and unit economics.</p>
+        </a>
+        <a class="card" href="/services/brand-strategy/">
+          <div class="orb"></div>
+          <h3>Brand Strategy</h3>
+          <p>Clear positioning, shopper personas, and messaging that help your label sell at full price.</p>
+        </a>
+        <a class="card" href="/services/content-marketing/">
+          <div class="orb"></div>
+          <h3>Content Marketing</h3>
+          <p>Style guides, fabric education, and launch storytelling that turn browsers into repeat buyers.</p>
+        </a>
+        <a class="card" href="/services/website-optimization/">
+          <div class="orb"></div>
+          <h3>Website Optimization</h3>
+          <p>Mobile PDP conversion fixes, sizing clarity, Core Web Vitals speed, and checkout flow.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="industries">
+      <h2>Industry Focus</h2>
+      <p style="margin:-16px 0 30px">Specialized growth strategies tailored to how fashion shoppers discover and buy online.</p>
+      <div class="grid">
+        <a class="card" href="/industries/#fashion-clothing">
+          <h3>Fashion and Clothing Brands</h3>
+          <p>Build distinct brand identity, seasonal launch momentum, and consistent visual storytelling across channels.</p>
+        </a>
+        <a class="card" href="/industries/#d2c-brands">
+          <h3>D2C Businesses</h3>
+          <p>Lower blended customer acquisition cost by pairing weekly Meta ad creative tests with compounding organic search.</p>
+        </a>
+        <a class="card" href="/industries/#online-stores">
+          <h3>Online Fashion Stores</h3>
+          <p>Eliminate mobile PDP friction, clarify fit and fabric details, and improve store speed and checkout conversion.</p>
+        </a>
+      </div>
+    </section>
+
     <section id="approach">
-      <h2>How We Work</h2>
+      <h2>Our Working Process</h2>
       <ol>
         <li><b>01</b>
-          <h3>Understand</h3>
-          <p>Your business, audience and challenges.</p>
+          <h3>Discover</h3>
+          <p>Understand your clothing brand, margins, and audience.</p>
         </li>
         <li><b>02</b>
           <h3>Research</h3>
-          <p>Competitors, market opportunities and customer behaviour.</p>
+          <p>Analyze competitors, search intent, and customer behavior.</p>
         </li>
         <li><b>03</b>
-          <h3>Strategise</h3>
-          <p>A practical marketing strategy.</p>
+          <h3>Strategy</h3>
+          <p>Map positioning, channel mix, and launch priorities.</p>
         </li>
         <li><b>04</b>
-          <h3>Execute</h3>
-          <p>SEO, content and marketing campaigns.</p>
+          <h3>Execution</h3>
+          <p>Ship SEO, creative campaigns, content, and store fixes.</p>
         </li>
         <li><b>05</b>
-          <h3>Optimise</h3>
-          <p>Measure performance and keep improving.</p>
+          <h3>Optimization</h3>
+          <p>Measure performance and refine weekly for higher return.</p>
         </li>
       </ol>
     </section>
 
     <section id="work">
-      <h2>Ideas Into Measurable Growth</h2>
-      <p style="margin:-16px 0 30px">Self-initiated marketing and SEO experiments.</p>
+      <h2>Portfolio &amp; Practice Projects</h2>
+      <p style="margin:-16px 0 30px">Verified self-initiated Grofolio labs alongside clearly labeled D2C fashion practice blueprints.</p>
       <div class="grid">
-        <article class="card">
-          <h3>Dual-Visibility Lab</h3>
-          <p><strong>Problem:</strong> Brands disappear as buyers ask AI assistants instead of clicking search links.
-          </p>
-          <p><strong>Strategy:</strong> Speakable schema, quick-answer blocks and llms.txt entity indexing.</p>
-          <p class="out">100% machine-readable coverage across 14+ guides.</p>
-        </article>
-        <article class="card">
-          <h3>Indexing and Schema Audit</h3>
-          <p><strong>Problem:</strong> Outdated titles, non-canonical duplicates and unparsable JSON-LD.</p>
-          <p><strong>Strategy:</strong> Canonical redirects, intent-aligned titles and automated JSON-LD validation.</p>
-          <p class="out">Zero schema or broken-link errors across all 23 pages.</p>
-        </article>
-        <article class="card">
-          <h3>7 Unconventional Playbooks</h3>
-          <p><strong>Problem:</strong> Smaller brands are outspent in paid ad auctions.</p>
-          <p><strong>Strategy:</strong> Execution frameworks adapting earned-media and proof campaigns.</p>
-          <p class="out">Syndicated on grofolio.tech, Medium and Blogger.</p>
-        </article>
+        <a class="card" href="/portfolio/">
+          <h3>Dual-Visibility Lab (Self-Initiated)</h3>
+          <p><strong>Focus:</strong> Search &amp; AI discovery architecture with valid JSON-LD and `llms.txt`.</p>
+          <p class="out">3.11K Search Console impressions &amp; 0 schema errors across all site pages.</p>
+        </a>
+        <a class="card" href="/portfolio/">
+          <h3>Menswear Linen Launch (Practice Project)</h3>
+          <p><strong>Focus:</strong> Collection SEO taxonomy, 30-day Reels brief, and Meta creative testing matrix.</p>
+          <p class="out">Practice blueprint — view full breakdown &rarr;</p>
+        </a>
+        <a class="card" href="/portfolio/">
+          <h3>Workwear Storefront CRO (Practice Project)</h3>
+          <p><strong>Focus:</strong> Mobile PDP sizing clarity, fabric trust signals, and cart-recovery flow.</p>
+          <p class="out">Practice blueprint — view full breakdown &rarr;</p>
+        </a>
       </div>
     </section>
 
     <section id="insights">
-      <h2>Latest Marketing Insights</h2>
+      <h2>Latest Insights</h2>
       <div class="grid">
+        <a class="card" href="/blogs/d2c-fashion-marketing-strategy/">
+          <h3>D2C Fashion Marketing Strategy: How Clothing Brands Scale</h3>
+          <p>D2C Fashion · 7 min read</p>
+        </a>
         <a class="card" href="/blogs/coca-cola-marketing-mix-7ps/">
           <h3>Coca-Cola Marketing Mix (7Ps): Complete Breakdown</h3>
-          <p>Marketing mix · 7 min read</p>
+          <p>Brand Strategy · 7 min read</p>
         </a>
         <a class="card" href="/blogs/meta-marketing-strategy-over-tech-giants/">
           <h3>Meta Marketing Strategy: How Meta Outmaneuvers Tech Giants</h3>
-          <p>Meta strategy · 7 min read</p>
-        </a>
-        <a class="card" href="/blogs/top-global-ai-marketing-strategies-winning-right-now/">
-          <h3>Top Global AI Marketing Strategies Winning Right Now</h3>
-          <p>AI marketing · 6 min read</p>
+          <p>Digital Marketing · 7 min read</p>
         </a>
       </div>
     </section>
 
-    <section id="resources">
-      <h2>Learn. Apply. Grow.</h2>
-      <div class="res">
-        <a href="/blogs/google-showing-old-title-after-update/">Website SEO Checklist</a>
-        <a href="/blogs/participation-marketing-strategy/">Social Media Content Calendar</a>
-        <a href="/blogs/b2b-digital-marketing-strategy/">Marketing Strategy Template</a>
-        <a href="/blogs/competitor-hijacking-marketing-strategy/">Competitor Analysis Template</a>
-        <a href="/blogs/coca-cola-marketing-plan-objectives-and-strategy/">Campaign Planning Guide</a>
-        <a href="/blogs/product-reinvention-marketing-strategy/">Product Reinvention Playbook</a>
-        <a href="/blogs/crisis-to-campaign-marketing-strategy/">Crisis-to-Campaign PR Guide</a>
-        <a href="/blogs/demonstration-marketing-strategy/">Demonstration Marketing Blueprint</a>
-        <a href="/blogs/unexpected-publicity-marketing-strategy/">Unexpected Publicity PR Guide</a>
-      </div>
+    <section id="faq" class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>Why does Grofolio focus initially on D2C fashion and clothing brands?</summary>
+        <p>Fashion ecommerce has distinct dynamics—seasonal drops, fit and sizing hesitation, visual storytelling, and high ad-creative turnover. Focusing on apparel lets us apply sharper, category-specific playbooks instead of generic advice.</p>
+      </details>
+      <details>
+        <summary>Can we start with one service like SEO or Social Media before a full retainer?</summary>
+        <p>Yes. Every service—Social Media Marketing, SEO, Performance Marketing, Brand Strategy, Content Marketing, and Website Optimization—is structured so you can start with your biggest bottleneck first.</p>
+      </details>
+      <details>
+        <summary>Are your practice projects separate from client case studies?</summary>
+        <p>Yes. On our <a href="/portfolio/">Portfolio page</a>, self-initiated Grofolio experiments and D2C fashion practice blueprints are explicitly labeled so you always know what is an internal lab, a practice blueprint, or client work.</p>
+      </details>
+      <details>
+        <summary>How do we get started?</summary>
+        <p>Use the consultation form below or visit our <a href="/contact/">Contact page</a> to share your store URL, category, and goals.</p>
+      </details>
     </section>
 
     <section id="contact">
       <div class="contact">
         <div>
-          <h2>Ready to Grow Your Business Online?</h2>
-          <p>Let's understand your business goals and find the right digital marketing strategy. Tell us about your
-            project.</p>
+          <h2>Ready to Grow Your Clothing Brand?</h2>
+          <p>Tell us about your D2C fashion store, target audience, and what you want to achieve.</p>
         </div>
         <form id="f">
           <label>Your name<input name="name" type="text" required></label>
           <label>Business email<input name="email" type="email" required></label>
           <label>Primary focus
             <select name="goal">
-              <option>SEO and organic growth</option>
-              <option>Social media marketing</option>
-              <option>Video and content creation</option>
-              <option>Digital marketing strategy</option>
+              <option>Social Media Marketing</option>
+              <option>Search Engine Optimization (SEO)</option>
+              <option>Performance Marketing</option>
+              <option>Brand Strategy</option>
+              <option>Content Marketing</option>
+              <option>Website Optimization</option>
             </select>
           </label>
           <label>Project details<textarea name="details" rows="3"></textarea></label>
@@ -1082,18 +1205,58 @@
     </section>
   </main>
 
-  <footer>
-    <span>© 2026 grofolio.tech</span>
-    <a href="/about/">About</a>
-    <a href="/#services">Services</a>
-    <a href="/#work">Case studies</a>
-    <a href="/blogs/">Insights</a>
-    <a href="/#resources">Resources</a>
-    <a href="/#contact">Contact</a>
-    <a href="/privacy/">Privacy policy</a>
-    <a href="/feed.xml">RSS feed</a>
-    <a href="https://medium.com/@grofolio" target="_blank" rel="noopener noreferrer">Medium</a>
-    <a href="https://grofolio.blogspot.com/" target="_blank" rel="noopener noreferrer">Blogger</a>
+  <footer class="rich-footer">
+    <div class="rich-footer-grid">
+      <div>
+        <img src="/assets/grofolio-logo-web.png" alt="Grofolio" width="160" height="57" style="background:#fff;padding:6px 12px;border-radius:999px;margin-bottom:14px">
+        <p style="font-size:.9rem;line-height:1.6;color:rgba(245,241,241,.76)">Grofolio is a digital marketing company focused on helping D2C fashion and clothing brands build brand demand, organic search visibility, and profitable customer acquisition.</p>
+      </div>
+      <div>
+        <h3>Quick Navigation</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/industries/">Industries</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="/services/social-media-marketing/">Social Media Marketing</a></li>
+          <li><a href="/services/seo/">Search Engine Optimization</a></li>
+          <li><a href="/services/performance-marketing/">Performance Marketing</a></li>
+          <li><a href="/services/brand-strategy/">Brand Strategy</a></li>
+          <li><a href="/services/content-marketing/">Content Marketing</a></li>
+          <li><a href="/services/website-optimization/">Website Optimization</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Insights &amp; Industries</h3>
+        <ul>
+          <li><a href="/industries/#fashion-clothing">Fashion &amp; Clothing</a></li>
+          <li><a href="/industries/#d2c-brands">D2C Fashion Brands</a></li>
+          <li><a href="/industries/#online-stores">Online Clothing Stores</a></li>
+          <li><a href="/blogs/">All Blog Insights</a></li>
+          <li><a href="/blogs/d2c-fashion-marketing-strategy/">D2C Fashion Marketing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect &amp; Legal</h3>
+        <ul>
+          <li><a href="mailto:hello@grofolio.tech">hello@grofolio.tech</a></li>
+          <li><a href="https://medium.com/@grofolio" target="_blank" rel="noopener noreferrer">Medium</a></li>
+          <li><a href="https://grofolio.blogspot.com/" target="_blank" rel="noopener noreferrer">Blogger</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rich-footer-bottom">
+      <span>© 2026 Grofolio (grofolio.tech). All rights reserved.</span>
+      <span>Built for D2C Fashion &amp; Clothing Brands.</span>
+    </div>
   </footer>
 
   <script>
