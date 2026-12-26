@@ -287,6 +287,56 @@
       "source": "/posts/:slug+",
       "destination": "/blogs/:slug*/",
       "statusCode": 301
+    },
+    {
+      "source": "/services/seo",
+      "destination": "/services/local-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/seo/",
+      "destination": "/services/local-seo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/performance-marketing",
+      "destination": "/services/lead-generation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/performance-marketing/",
+      "destination": "/services/lead-generation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/website-optimization",
+      "destination": "/services/conversion-optimisation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/website-optimization/",
+      "destination": "/services/conversion-optimisation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/brand-strategy",
+      "destination": "/services/social-media-marketing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/brand-strategy/",
+      "destination": "/services/social-media-marketing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/content-marketing",
+      "destination": "/services/social-media-marketing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/content-marketing/",
+      "destination": "/services/social-media-marketing/",
+      "statusCode": 301
     }
   ],
   "headers": [

@@ -1,28 +1,25 @@
-# Grofolio D2C Fashion Website — Task Checklist
+# Grofolio Repositioning — Task Checklist
 
-## Phase 1: Foundation
-- [ ] **Task 1**: Create `terms/index.html` and `contact/index.html` (reusing `#f` -> `/api/contact/`).
-  - **Verify**: `verify_site.py`, `check_jsonld.py`, check `#f` form handler.
-- [ ] **Task 2**: Update `assets/css/style.css` for expanded multi-column footer and consistent header/mobile menu styles.
-  - **Verify**: `verify_site.py`, responsive CSS check.
+## Phase 1: Foundation & Contact Audit Flow
+- [ ] **Task 1**: Update `api/contact.js` to forward all Business Growth Audit fields.
+- [ ] **Task 2**: Update `contact/index.html` with the audit form + direct WhatsApp option.
 
 ## Checkpoint 1
-- [ ] Foundation pages and shared CSS pass verification.
+- [ ] Contact form & API handler verified.
 
-## Phase 2: Core Agency Pages
-- [ ] **Task 3**: Update `about/index.html` (Intro, Story, Mission & Vision, Values, Founder Intro, Approach).
-- [ ] **Task 4**: Create `services/index.html` (6 D2C fashion services with inclusions, benefits, process, deliverables, FAQs, CTA).
-- [ ] **Task 5**: Create `industries/index.html` (Fashion & Clothing, D2C Fashion Brands, Online Clothing Stores).
-- [ ] **Task 6**: Create `portfolio/index.html` (clearly separating Practice Projects vs Client Projects).
+## Phase 2: Services Overview & 6 Dedicated Pages
+- [ ] **Task 3**: Update `services/index.html` with the 4 core service categories.
+- [ ] **Task 4**: Build `/services/local-seo/`, `/services/google-business-profile/`, `/services/lead-generation/`, `/services/website-development/`, `/services/social-media-marketing/`, `/services/google-ads/`.
+- [ ] **Task 5**: Add 301 redirects in `vercel.json` for retired `/services/*` slugs.
 
 ## Checkpoint 2
-- [ ] `verify_site.py` and `check_jsonld.py` pass across all agency pages.
+- [ ] All service pages pass `verify_site.py` and `check_jsonld.py`.
 
-## Phase 3: Home Page, Blog Categories & SEO
-- [ ] **Task 7**: Update `index.html` with all 10 D2C fashion sections + expanded footer + `FAQPage` schema (preserving 3D Three.js stage & `/api/contact/`).
-- [ ] **Task 8**: Update `blogs/index.html` with category filters (`All Articles`, `Fashion Marketing`, `Social Media Marketing`, `SEO`, `Brand Strategy`, `D2C Growth`, `Digital Marketing`).
-- [ ] **Task 9**: Update `sitemap.xml`, `llms.txt`, and header/footer links across existing pages (`privacy/index.html`, `blogs/*/index.html`).
+## Phase 3: Industries, Portfolio, About & Homepage
+- [ ] **Task 6**: Update `industries/index.html` (6 local business categories + D2C Fashion Brands niche).
+- [ ] **Task 7**: Update `portfolio/index.html` (Self-Initiated Labs + Practice Projects).
+- [ ] **Task 8**: Update `about/index.html` (`Helping Businesses Grow Through Digital Technology`).
+- [ ] **Task 9**: Update `index.html` (Hero, Problems, 4 Services, Industries + D2C Fashion, Process, Why Grofolio, Portfolio, FAQs, Final Audit CTA, Footer).
 
 ## Final Checkpoint
-- [ ] `verify_site.py` passes with 0 errors.
-- [ ] `check_jsonld.py` passes with 0 errors.
+- [ ] Update `sitemap.xml` and verify all HTML files & JSON-LD with `verify_site.py` and `check_jsonld.py`.

@@ -10,11 +10,28 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+
+    // Honeypot spam trap
+    if (String(body._gotcha || '').trim()) {
+      return res.status(200).json({ ok: true });
+    }
+
+    const name = String(body.name || '').trim();
+    const phone = String(body.phone || '').trim();
+    const businessName = String(body.businessName || '').trim();
+    const service = String(body.service || '').trim();
+    const message = String(body.message || '').trim();
+
+    if (name.length < 2 || phone.length < 7 || businessName.length < 2 || !service) {
+      return res.status(400).json({ ok: false, error: 'Please complete all required fields.' });
+    }
+
     const params = new URLSearchParams({
-      name: String(body.name || '').trim(),
-      email: String(body.email || '').trim(),
-      goal: String(body.goal || '').trim(),
-      details: String(body.details || '').trim(),
+      name,
+      phone,
+      businessName,
+      service,
+      message,
     });
 
     const upstream = await fetch(scriptUrl, {
