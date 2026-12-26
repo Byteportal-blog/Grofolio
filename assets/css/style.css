@@ -677,23 +677,28 @@ main > nav[aria-label="Post navigation"] a[href="/blogs/"]:hover {
 .grofolio-mobile-menu a:last-child {
   border-bottom: 0;
 }
-@media (max-width: 860px) {
-  .grofolio-menu-toggle .icon-close,
+.grofolio-menu-toggle .icon-close,
 .grofolio-menu-toggle[aria-expanded="true"] .icon-menu {
   display: none;
 }
 .grofolio-menu-toggle[aria-expanded="true"] .icon-close {
   display: block;
 }
-.grofolio-menu-toggle {
+@media (max-width: 860px) {
+  .grofolio-menu-toggle {
     display: grid;
   }
 }
 
-/* Shared Agency Layout Components */
+/* Shared Agency Layout Components — match header width across all pages */
+main#main,
 .grofolio-wrap {
   width: min(1160px, 92%);
-  margin: auto;
+  max-width: 1160px !important;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }
 .grofolio-section {
   padding: 56px 0;
