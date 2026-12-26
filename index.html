@@ -1271,7 +1271,7 @@
           <label>Message (optional)<textarea name="message" rows="3" placeholder="Share your city, website URL, or growth goal..."></textarea></label>
           <p style="font-size:.78rem">By submitting, you agree to our <a href="/privacy/" style="text-decoration:underline">Privacy Policy</a>.</p>
           <button class="pill-btn" type="submit" style="justify-self:start">Request My Free Audit</button>
-          <p id="msg" role="status"></p>
+          <p id="msg" role="status" style="color:#C51723;font-weight:600;min-height:1.4em"></p>
         </form>
       </div>
     </section>
@@ -1378,14 +1378,19 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
         });
-        if (!res.ok) throw new Error('Request failed');
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          throw new Error(errBody.error || 'Request failed (' + res.status + ')');
+        }
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: 'generate_lead', form_location: 'home_audit_form', service: data.service });
         if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_location: 'home_audit_form', service: data.service });
         form.reset();
+        msg.style.color = '#15803d';
         msg.textContent = 'Thank you! Your free audit request has been received.';
       } catch (err) {
-        msg.textContent = 'Unable to send right now. Please try again in a moment.';
+        msg.style.color = '#C51723';
+        msg.textContent = err.message || 'Unable to send right now. Please try again in a moment.';
       } finally {
         btn.disabled = false;
         btn.textContent = 'Request My Free Audit';

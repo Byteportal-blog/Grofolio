@@ -224,14 +224,19 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
         });
-        if (!res.ok) throw new Error('Request failed');
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          throw new Error(errBody.error || 'Request failed (' + res.status + ')');
+        }
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: 'generate_lead', form_location: 'contact_page', service: data.service });
         if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_location: 'contact_page', service: data.service });
         form.reset();
+        msg.style.color = '#15803d';
         msg.textContent = 'Thank you! Your free audit request has been received.';
       } catch (err) {
-        msg.textContent = 'Unable to send right now. Please try again in a moment.';
+        msg.style.color = '#C51723';
+        msg.textContent = err.message || 'Unable to send right now. Please try again in a moment.';
       } finally {
         btn.disabled = false;
         btn.textContent = 'Request My Free Audit';
